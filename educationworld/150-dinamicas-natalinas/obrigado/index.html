@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#008069">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Pedido aprovado — 150 Dinâmicas Natalinas</title>
+
+    <!--
+      Pagina de OBRIGADO da oferta 150 Dinamicas Natalinas, que tambem e o
+      UPSELL (50 Dinamicas Natalinas em Video), no estilo de conversa de
+      WhatsApp com audio. O botao de compra so aparece quando o audio chega
+      no ponto em que chama para a acao (CTA_EM_SEGUNDOS em script.js).
+      Detalhes, copy e roteiro do audio: README.md desta pasta.
+    -->
+
+    <link rel="stylesheet" href="styles.css?v=1">
+
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '2275808619647912');
+    fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=2275808619647912&amp;ev=PageView&amp;noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
+</head>
+<body>
+<div class="app">
+
+    <!-- Cabecalho do WhatsApp -->
+    <header class="topo">
+        <span class="voltar" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M12 4l1.4 1.4L7.8 11H20v2H7.8l5.6 5.6L12 20l-8-8z"/></svg>
+        </span>
+        <img class="foto" src="../images/capa-produto.jpg" alt="" width="40" height="40">
+        <div class="quem">
+            <strong>150 Dinâmicas Natalinas</strong>
+            <span class="status" id="status">online</span>
+        </div>
+        <span class="icones" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11z"/></svg>
+            <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+            <svg viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="5" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="19" r="2" fill="currentColor"/></svg>
+        </span>
+    </header>
+
+    <!-- Conversa -->
+    <main class="conversa" id="conversa">
+        <div class="data"><span>HOJE</span></div>
+
+        <div class="aviso-cripto">🔒 As mensagens enviadas aqui são sobre o seu pedido das 150 Dinâmicas Natalinas.</div>
+
+        <div class="msg entra rabo" data-passo="1">
+            <p>✅ <strong>Pagamento aprovado!</strong><br>
+            O acesso às suas <strong>150 Dinâmicas Natalinas</strong> já foi enviado para o seu e-mail.</p>
+            <span class="hora"></span>
+        </div>
+
+        <div class="msg entra" data-passo="2">
+            <p>Espera, não fecha ainda… 🎄<br>Gravei um áudio rapidinho pra você 👇</p>
+            <span class="hora"></span>
+        </div>
+
+        <!-- Audio -->
+        <div class="msg entra audio" data-passo="3" id="bolha-audio">
+            <div class="audio-linha">
+                <button class="play" id="play" type="button" aria-label="Ouvir o áudio">
+                    <svg class="i-play" viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
+                    <svg class="i-pause" viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+                </button>
+                <div class="trilha">
+                    <div class="ondas" id="ondas" aria-hidden="true"></div>
+                    <input class="barra" id="barra" type="range" min="0" max="1000" value="0" aria-label="Posição do áudio">
+                    <div class="tempos"><span id="tempo">0:00</span><span class="hora"></span></div>
+                </div>
+                <div class="foto-audio">
+                    <img src="../images/capa-produto.jpg" alt="" width="52" height="52">
+                    <span class="mic" id="mic" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11z"/></svg>
+                    </span>
+                </div>
+            </div>
+            <div class="toque" id="toque">▶ Toque no play para ouvir</div>
+        </div>
+
+        <!-- Oferta: so aparece no ponto certo do audio -->
+        <div class="msg entra oferta" data-passo="4" id="oferta" hidden>
+            <div class="oferta-capa" role="img" aria-label="50 Dinâmicas Natalinas em Vídeo">
+                <span class="capa-neve" aria-hidden="true"></span>
+                <span class="capa-num">50</span>
+                <span class="capa-txt">Dinâmicas Natalinas</span>
+                <span class="capa-video"><span class="selo-play" aria-hidden="true">▶</span> em vídeo</span>
+            </div>
+            <p class="oferta-titulo">50 Dinâmicas Natalinas em Vídeo</p>
+            <ul class="oferta-lista">
+                <li>🎬 Cada dinâmica explicada em vídeo curto</li>
+                <li>📺 Dá para passar na TV para todo mundo ver junto</li>
+                <li>👨‍👩‍👧‍👦 Para crianças, adultos e a família inteira</li>
+                <li>📩 Chega no mesmo e-mail do seu pedido</li>
+            </ul>
+            <p class="oferta-preco">Só nesta página: <strong id="preco">R$ 19,90</strong> <small>no Pix</small></p>
+            <a class="cta" id="cta" href="https://visplatform.pro/checkout-fast/50-dinamicas-natalinas-em-video">SIM, QUERO OS 50 VÍDEOS</a>
+            <p class="oferta-letra">Pagamento único no Pix · Garantia de 7 dias</p>
+            <span class="hora"></span>
+        </div>
+
+        <div class="recusa" id="recusa" hidden>
+            <a href="https://visplatform.pro/member/courses" id="nao">Não, obrigado. Quero ir para o meu acesso.</a>
+        </div>
+
+        <div class="digitando" id="digitando" hidden>
+            <span></span><span></span><span></span>
+        </div>
+    </main>
+
+    <!-- Barra de digitar (so visual) -->
+    <footer class="rodape" aria-hidden="true">
+        <div class="campo">😊 <span>Mensagem</span></div>
+        <div class="mic-grande">
+            <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11z"/></svg>
+        </div>
+    </footer>
+</div>
+
+<audio id="audio" preload="auto" src="audio/upsell.mp3?v=1"></audio>
+
+<script src="script.js?v=1"></script>
+</body>
+</html>

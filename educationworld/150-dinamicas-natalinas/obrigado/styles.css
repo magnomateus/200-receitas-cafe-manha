@@ -1,0 +1,320 @@
+/* Pagina de obrigado + upsell no estilo de conversa de WhatsApp. */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { height: 100%; }
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: #d1d7db;
+    color: #111b21;
+    -webkit-font-smoothing: antialiased;
+}
+
+.app {
+    max-width: 480px;
+    margin: 0 auto;
+    min-height: 100%;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background-color: #efeae2;
+    /* Fundo de papel de parede discreto, so com CSS */
+    background-image:
+        radial-gradient(circle at 20px 20px, rgba(0,0,0,.035) 2px, transparent 3px),
+        radial-gradient(circle at 60px 50px, rgba(0,0,0,.03) 3px, transparent 4px),
+        radial-gradient(circle at 35px 75px, rgba(0,0,0,.03) 2px, transparent 3px);
+    background-size: 80px 90px;
+    box-shadow: 0 0 30px rgba(0,0,0,.12);
+}
+
+/* Cabecalho */
+.topo {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    padding-top: max(10px, env(safe-area-inset-top));
+    background: #008069;
+    color: #fff;
+}
+.voltar { display: flex; opacity: .95; }
+.foto { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; background: #fff; }
+.quem { flex: 1; display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
+.quem strong { font-size: 16px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.status { font-size: 13px; opacity: .9; }
+.icones { display: flex; align-items: center; gap: 18px; opacity: .95; }
+
+/* Conversa */
+.conversa {
+    flex: 1;
+    padding: 10px 12px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.data { text-align: center; margin: 4px 0 6px; }
+.data span {
+    display: inline-block;
+    background: #fff;
+    color: #54656f;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 5px 12px;
+    border-radius: 8px;
+    box-shadow: 0 1px .5px rgba(11,20,26,.13);
+}
+
+.aviso-cripto {
+    align-self: center;
+    max-width: 88%;
+    background: #ffeecd;
+    color: #54656f;
+    font-size: 12.5px;
+    line-height: 1.4;
+    text-align: center;
+    padding: 6px 10px;
+    border-radius: 8px;
+    margin-bottom: 6px;
+    box-shadow: 0 1px .5px rgba(11,20,26,.13);
+}
+
+.msg {
+    position: relative;
+    align-self: flex-start;
+    max-width: 85%;
+    background: #fff;
+    border-radius: 0 8px 8px 8px;
+    padding: 7px 9px 18px;
+    font-size: 15.5px;
+    line-height: 1.38;
+    box-shadow: 0 1px .5px rgba(11,20,26,.13);
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity .25s ease, transform .25s ease;
+}
+.msg.visivel { opacity: 1; transform: none; }
+.msg[hidden] { display: none; }
+/* Rabinho so na primeira mensagem */
+.msg.rabo::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -8px;
+    border-top: 0 solid transparent;
+    border-right: 8px solid #fff;
+    border-bottom: 10px solid transparent;
+}
+.msg p { white-space: normal; }
+.hora {
+    position: absolute;
+    right: 8px;
+    bottom: 4px;
+    font-size: 11px;
+    color: #667781;
+}
+
+/* Bolha do audio */
+.audio { width: 330px; max-width: 92%; padding: 8px 10px 8px 6px; }
+.audio-linha { display: flex; align-items: center; gap: 6px; }
+.play {
+    flex: none;
+    width: 40px; height: 40px;
+    border: 0; background: transparent;
+    color: #54656f;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    border-radius: 50%;
+}
+.play:focus-visible { outline: 2px solid #00a884; }
+.play .i-pause { display: none; }
+.tocando .play .i-play { display: none; }
+.tocando .play .i-pause { display: block; }
+
+.trilha { position: relative; flex: 1; min-width: 0; padding-top: 6px; }
+.ondas { display: flex; align-items: center; gap: 2px; height: 28px; }
+.ondas i {
+    display: block;
+    flex: 1;
+    min-width: 2px;
+    border-radius: 2px;
+    background: #c7ced3;
+}
+.ondas i.ok { background: #00a884; }
+.barra {
+    position: absolute;
+    left: 0; right: 0; top: 6px;
+    width: 100%; height: 28px;
+    opacity: 0;
+    cursor: pointer;
+}
+.tempos { display: flex; justify-content: space-between; font-size: 11px; color: #667781; margin-top: 2px; }
+.audio .tempos .hora { position: static; }
+
+.foto-audio { position: relative; flex: none; margin-left: 4px; }
+.foto-audio img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; display: block; }
+.mic {
+    position: absolute;
+    left: -4px; bottom: -2px;
+    color: #00a884;
+    background: #fff;
+    border-radius: 50%;
+    width: 20px; height: 20px;
+    display: flex; align-items: center; justify-content: center;
+}
+.ouvido .mic { color: #53bdeb; }
+
+.toque {
+    margin-top: 6px;
+    text-align: center;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #fff;
+    background: #00a884;
+    border-radius: 6px;
+    padding: 7px 8px;
+    animation: pulsa 1.4s ease-in-out infinite;
+    cursor: pointer;
+}
+.toque[hidden] { display: none; }
+@keyframes pulsa {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.035); }
+}
+
+/* Oferta */
+.oferta { width: 330px; max-width: 92%; padding: 4px 4px 20px; }
+.oferta-capa {
+    position: relative;
+    border-radius: 6px;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    text-align: center;
+    background:
+        radial-gradient(circle at 25% 20%, rgba(255,255,255,.18), transparent 40%),
+        linear-gradient(135deg, #b71c1c 0%, #8e0000 55%, #5d0000 100%);
+}
+.capa-neve {
+    position: absolute; inset: 0;
+    background-image:
+        radial-gradient(circle, rgba(255,255,255,.55) 1.2px, transparent 1.6px),
+        radial-gradient(circle, rgba(255,255,255,.35) 1px, transparent 1.4px);
+    background-size: 34px 34px, 21px 21px;
+    background-position: 0 0, 10px 14px;
+}
+.capa-num {
+    position: relative;
+    font-size: 64px; font-weight: 900; line-height: .9;
+    text-shadow: 0 3px 0 rgba(0,0,0,.25);
+}
+.capa-txt { position: relative; font-size: 20px; font-weight: 800; margin-top: 2px; }
+.capa-video {
+    position: relative;
+    margin-top: 10px;
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #fff; color: #b71c1c;
+    font-weight: 800; font-size: 15px; text-transform: uppercase;
+    padding: 6px 14px 6px 6px;
+    border-radius: 999px;
+}
+.selo-play {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: #b71c1c; color: #fff;
+    font-size: 12px;
+    display: inline-flex; align-items: center; justify-content: center;
+    padding-left: 2px;
+}
+.oferta-titulo { font-weight: 700; font-size: 17px; margin: 10px 6px 6px; }
+.oferta-lista { list-style: none; margin: 0 6px 10px; font-size: 14.5px; }
+.oferta-lista li { padding: 2px 0; }
+.oferta-preco { margin: 0 6px 10px; font-size: 15px; }
+.oferta-preco strong { font-size: 22px; color: #008069; }
+.oferta-preco small { color: #54656f; }
+.cta {
+    display: block;
+    margin: 0 6px;
+    background: #25d366;
+    color: #fff;
+    text-decoration: none;
+    text-align: center;
+    font-weight: 800;
+    font-size: 17px;
+    letter-spacing: .2px;
+    padding: 15px 10px;
+    border-radius: 8px;
+    box-shadow: 0 3px 0 #1da851;
+    animation: pulsa 1.6s ease-in-out infinite;
+}
+.cta:active { transform: translateY(2px); box-shadow: 0 1px 0 #1da851; }
+.oferta-letra { margin: 8px 6px 0; font-size: 12.5px; color: #667781; text-align: center; }
+
+.recusa { text-align: center; margin: 10px 0 4px; }
+.recusa[hidden] { display: none; }
+.recusa a { color: #54656f; font-size: 13.5px; text-decoration: underline; }
+
+/* Digitando... */
+.digitando {
+    align-self: flex-start;
+    background: #fff;
+    border-radius: 0 8px 8px 8px;
+    padding: 12px 14px;
+    display: flex;
+    gap: 4px;
+    box-shadow: 0 1px .5px rgba(11,20,26,.13);
+}
+.digitando[hidden] { display: none; }
+.digitando span {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: #8696a0;
+    animation: pula 1.2s infinite ease-in-out;
+}
+.digitando span:nth-child(2) { animation-delay: .15s; }
+.digitando span:nth-child(3) { animation-delay: .3s; }
+@keyframes pula {
+    0%, 60%, 100% { transform: translateY(0); opacity: .5; }
+    30% { transform: translateY(-4px); opacity: 1; }
+}
+
+/* Rodape (so visual) */
+.rodape {
+    position: sticky;
+    bottom: 0;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    padding: 6px 8px;
+    padding-bottom: max(6px, env(safe-area-inset-bottom));
+    background: transparent;
+}
+.campo {
+    flex: 1;
+    background: #fff;
+    border-radius: 24px;
+    padding: 11px 16px;
+    color: #8696a0;
+    font-size: 15.5px;
+    box-shadow: 0 1px .5px rgba(11,20,26,.13);
+}
+.campo span { margin-left: 6px; }
+.mic-grande {
+    width: 46px; height: 46px;
+    border-radius: 50%;
+    background: #00a884;
+    color: #fff;
+    display: flex; align-items: center; justify-content: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .msg, .toque, .cta, .digitando span { animation: none; transition: none; }
+}
