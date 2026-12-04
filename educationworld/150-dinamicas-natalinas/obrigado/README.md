@@ -11,17 +11,23 @@ da VIS só cobra em cartão salvo (1 clique) e a oferta agora é só PIX
 
 ## Como funciona
 
-1. A conversa abre como no WhatsApp: "Pagamento aprovado", "Espera, não fecha
-   ainda… gravei um áudio", e o áudio aparece (status "gravando áudio…").
-2. O áudio tenta tocar sozinho. No celular quase sempre é bloqueado, então
-   aparece o aviso verde **"Toque no play para ouvir"**.
+1. Abre com uma notificação de WhatsApp ("Pagamento aprovado! E tem uma
+   mensagem pra você…"). **O toque nela é o que deixa o áudio tocar sozinho
+   depois**: nenhum celular toca áudio com som sem um toque do usuário.
+2. As mensagens chegam uma a uma, cada uma depois de "digitando…"; antes do
+   áudio, o status mostra "gravando áudio…". O áudio aparece e começa a tocar
+   sozinho. Se o navegador ainda assim bloquear, aparece "Toque no play".
 3. **A oferta só aparece quando o áudio chega em `CTA_EM_SEGUNDOS`**
    (`script.js`), o ponto em que ele diz "toca no botão verde que apareceu".
    Antes disso, o status vira "digitando…" e a oferta entra como mensagem.
 4. Também aparece se o áudio terminar, ou se o arquivo não carregar (3 s
    depois), para ninguém ficar sem botão. Depois de aparecer, não some.
-5. Embaixo da oferta: "Não, obrigado. Quero ir para o meu acesso" →
+5. **Downsell:** "Não, obrigado." vira uma mensagem verde do comprador, e
+   chega a resposta: os mesmos 50 vídeos por R$ 39,90. Só depois aparece
+   "Não, obrigado. Quero ir para o meu acesso" →
    `https://visplatform.pro/member/courses`.
+
+Conferência: `?cta=1` abre direto na oferta; `?cta=down` abre no downsell.
 
 ## Para ligar
 
@@ -30,7 +36,8 @@ da VIS só cobra em cartão salvo (1 clique) e a oferta agora é só PIX
 | Áudio | `audio/upsell.mp3` | **falta** — gerar no ElevenLabs com o roteiro abaixo |
 | Ponto do botão | `CTA_EM_SEGUNDOS` em `script.js` | 52 (estimado; acertar pelo áudio final) |
 | Checkout do upsell | `href` do `#cta` | `visplatform.pro/checkout-fast/50-dinamicas-natalinas-em-video` (**produto ainda não criado na VIS**) |
-| Preço | `#preco` no HTML e `PRECO` no JS | R$ 19,90 (suposição; trocar nos dois) |
+| Preço | texto no HTML e `PRECO_UPSELL`/`PRECO_DOWNSELL` no JS | upsell R$ 47,00 · downsell R$ 39,90 (decisão de 03/12) |
+| Checkout do downsell | `href` do `#cta-down` | `visplatform.pro/checkout-fast/50-dinamicas-natalinas-em-video-39` (**produto ainda não criado na VIS**) |
 | Obrigado dos 3 planos | campo "URL de obrigado" dos produtos 103, 104 e 106 na VIS | **não ligado** ainda |
 
 Ao trocar o áudio, suba o `?v=` do `src` em `index.html` (o nginx deste vhost
@@ -38,8 +45,9 @@ manda cache de 30 dias para js/css; o mp3 vai pelo `location /`).
 
 ## Rastreamento
 
-- Meta Pixel `2275808619647912`: `PageView` na carga, `ViewContent` quando a
-  oferta aparece e `InitiateCheckout` no clique, os dois com 19,90 BRL.
+- Meta Pixel `2275808619647912`: `PageView` na carga, `ViewContent` (47,00)
+  quando a oferta aparece e `InitiateCheckout` no clique, com 47,00 ou 39,90
+  conforme o botão.
 - O clique espera 400 ms antes de sair (mesmo motivo da página de vendas).
   Se o Pixel falhar, o comprador sai na hora.
 - UTMs e `xcod` da URL vão para o checkout (`xcod` → `sck`,
@@ -52,7 +60,10 @@ manda cache de 30 dias para js/css; o mp3 vai pelo `location /`).
 - 📺 Dá para passar na TV para todo mundo ver junto
 - 👨‍👩‍👧‍👦 Para crianças, adultos e a família inteira
 - 📩 Chega no mesmo e-mail do seu pedido
-- Só nesta página: **R$ 19,90** no Pix
+- Para quem acabou de comprar: **R$ 47,00** no Pix
+- Downsell: "Entendi! 😊 Antes de você ir… Se R$ 47 ficou pesado agora,
+  consigo liberar os mesmos 50 vídeos por R$ 39,90 aqui nesta conversa."
+  Botão: **QUERO POR R$ 39,90**
 - Botão: **SIM, QUERO OS 50 VÍDEOS**
 - Pagamento único no Pix · Garantia de 7 dias
 
@@ -78,7 +89,7 @@ Cerca de 60–70 s. O botão aparece na frase marcada com ⏱.
 > hora.
 >
 > E como você acabou de levar as cento e cinquenta dinâmicas, eu liberei os
-> vídeos aqui por só dezenove e noventa, no Pix.
+> vídeos aqui por quarenta e sete reais, no Pix.
 >
 > ⏱ Se você quiser, é só tocar no botão verde que apareceu aqui embaixo. O
 > acesso chega no mesmo e-mail.

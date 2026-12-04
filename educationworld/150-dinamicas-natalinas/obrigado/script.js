@@ -4,20 +4,30 @@
    O QUE AJUSTAR AQUI
    - CTA_EM_SEGUNDOS: o segundo do audio em que ele chama para a acao. A
      oferta (com o botao) aparece nesse momento, e nao antes.
-   - PRECO: o valor do upsell, usado no Pixel.
-   - Para ver a oferta sem ouvir o audio (conferencia): ?cta=1 na URL.
+   - PRECO_UPSELL / PRECO_DOWNSELL: usados no Pixel (o texto da pagina fica
+     no index.html).
+   - Conferencia: ?cta=1 abre direto na oferta; ?cta=down abre no downsell.
+
+   SEQUENCIA
+   1. Notificacao "Pagamento aprovado". O toque nela libera o som: nenhum
+      celular toca audio com som sem um toque do usuario.
+   2. As mensagens chegam uma a uma, cada uma depois de "digitando…".
+   3. "gravando áudio…", o audio aparece e comeca a tocar sozinho.
+   4. No ponto CTA_EM_SEGUNDOS: "digitando…" e chega a oferta (R$ 47).
+   5. "Não, obrigado" vira uma resposta do comprador e chega o downsell
+      (R$ 39,90); dai sim, o link para o acesso.
 
    REGRAS
-   - A oferta so aparece quando o audio chega em CTA_EM_SEGUNDOS, quando ele
-     termina, ou se o audio nao carregar (para ninguem ficar preso sem botao).
-   - Depois de aparecer, a oferta nao some mais: voltar o audio nao esconde.
+   - A oferta tambem aparece se o audio terminar ou nao carregar, para
+     ninguem ficar sem botao. Depois de aparecer, nao some.
    - O comprador sempre chega ao checkout: se o Pixel falhar, o clique segue.
 */
 (function () {
     'use strict';
 
     var CTA_EM_SEGUNDOS = 52;
-    var PRECO = 19.90;
+    var PRECO_UPSELL = 47.00;
+    var PRECO_DOWNSELL = 39.90;
     var MOEDA = 'BRL';
     var PRODUTO = {
         content_type: 'product',
@@ -43,13 +53,16 @@
     var recusa = $('recusa');
     var digitando = $('digitando');
     var status = $('status');
-    var cta = $('cta');
+    var notif = $('notif');
 
     var ofertaMostrada = false;
+    var downMostrado = false;
     var audioComErro = false;
     var barrasEl = [];
 
     /* ---------- utilidades ---------- */
+
+    function espera(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
 
     function agora() {
         var d = new Date();
@@ -71,14 +84,25 @@
         el.hidden = false;
         var h = el.querySelector('.hora');
         if (h && !h.textContent) h.textContent = agora();
-        // forca o navegador a aplicar o estado inicial antes da transicao
-        void el.offsetWidth;
+        void el.offsetWidth; // aplica o estado inicial antes da transicao
         el.classList.add('visivel');
+        rolarAte(el);
     }
 
     function setStatus(txt) { status.textContent = txt; }
 
-    /* ---------- ondas do audio (desenho fixo, parecido com o do WhatsApp) ---------- */
+    // "digitando…" por um tempo, depois a mensagem
+    function digitar(ms, txtStatus) {
+        setStatus(txtStatus || 'digitando…');
+        digitando.hidden = false;
+        rolarAte(digitando);
+        return espera(ms).then(function () {
+            digitando.hidden = true;
+            setStatus('online');
+        });
+    }
+
+    /* ---------- ondas do audio ---------- */
 
     (function desenharOndas() {
         var semente = 7;
@@ -122,57 +146,70 @@
         } catch (e) {}
     }
 
-    function evento(nome) {
+    function evento(nome, valor) {
         if (typeof fbq !== 'function') return;
-        var d = { value: PRECO, currency: MOEDA };
+        var d = { value: valor, currency: MOEDA };
         for (var k in PRODUTO) d[k] = PRODUTO[k];
         fbq('track', nome, d);
     }
 
-    cta.addEventListener('click', function (e) {
-        decora(cta);
-        var rastreia = function () { evento('InitiateCheckout'); };
-        if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) { try { rastreia(); } catch (err) {} return; }
-        var saiu = false;
-        var sair = function () { if (saiu) return; saiu = true; window.location.href = cta.href; };
-        e.preventDefault();
-        try { rastreia(); } catch (err) { sair(); return; }
-        setTimeout(sair, FOLGA);
-    });
+    function ligarCheckout(link, valor) {
+        decora(link);
+        link.addEventListener('click', function (e) {
+            decora(link);
+            var rastreia = function () { evento('InitiateCheckout', valor); };
+            if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) { try { rastreia(); } catch (err) {} return; }
+            var saiu = false;
+            var sair = function () { if (saiu) return; saiu = true; window.location.href = link.href; };
+            e.preventDefault();
+            try { rastreia(); } catch (err) { sair(); return; }
+            setTimeout(sair, FOLGA);
+        });
+    }
 
-    /* ---------- oferta ---------- */
+    ligarCheckout($('cta'), PRECO_UPSELL);
+    ligarCheckout($('cta-down'), PRECO_DOWNSELL);
+
+    /* ---------- oferta e downsell ---------- */
 
     function mostrarOferta(imediato) {
-        if (ofertaMostrada) return;
+        if (ofertaMostrada) return Promise.resolve();
         ofertaMostrada = true;
-        decora(cta);
-
-        var revelar = function () {
-            digitando.hidden = true;
-            setStatus('online');
+        var antes = imediato ? Promise.resolve() : digitar(1300);
+        return antes.then(function () {
             mostrar(oferta);
-            setTimeout(function () { mostrar(recusa); rolarAte(recusa); }, 600);
-            rolarAte(oferta);
-            try { evento('ViewContent'); } catch (e) {}
-        };
-
-        if (imediato) { revelar(); return; }
-        setStatus('digitando…');
-        digitando.hidden = false;
-        rolarAte(digitando);
-        setTimeout(revelar, 1300);
+            try { evento('ViewContent', PRECO_UPSELL); } catch (e) {}
+            return espera(imediato ? 0 : 800);
+        }).then(function () { mostrar(recusa); });
     }
+
+    function mostrarDownsell(imediato) {
+        if (downMostrado) return;
+        downMostrado = true;
+        recusa.hidden = true;
+        if (!audio.paused) audio.pause();
+        mostrar($('resposta'));
+        var passo = function (ms, fn) { return function () { return imediato ? fn() : espera(ms).then(fn); }; };
+        Promise.resolve()
+            .then(passo(500, function () { return imediato ? null : digitar(1600); }))
+            .then(function () { mostrar($('down-texto')); })
+            .then(passo(900, function () { return imediato ? null : digitar(1100); }))
+            .then(function () { mostrar($('down-oferta')); })
+            .then(passo(700, function () { mostrar($('recusa-final')); }));
+    }
+
+    $('nao').addEventListener('click', function () { mostrarDownsell(false); });
 
     /* ---------- audio ---------- */
 
+    function tocar() {
+        var p = audio.play();
+        if (p && p.catch) p.catch(function () { toque.hidden = false; });
+    }
+
     function tocarOuPausar() {
         if (audioComErro) return;
-        if (audio.paused) {
-            var p = audio.play();
-            if (p && p.catch) p.catch(function () {});
-        } else {
-            audio.pause();
-        }
+        if (audio.paused) tocar(); else audio.pause();
     }
 
     play.addEventListener('click', tocarOuPausar);
@@ -185,21 +222,17 @@
     audio.addEventListener('play', function () {
         bolhaAudio.classList.add('tocando', 'ouvido');
         toque.hidden = true;
-        setStatus('online');
     });
 
-    audio.addEventListener('pause', function () {
-        bolhaAudio.classList.remove('tocando');
-    });
+    audio.addEventListener('pause', function () { bolhaAudio.classList.remove('tocando'); });
 
     audio.addEventListener('timeupdate', function () {
-        var d = audio.duration;
-        var t = audio.currentTime;
+        var d = audio.duration, t = audio.currentTime;
         if (isFinite(d) && d > 0) {
             pintarOndas(t / d);
             barra.value = Math.round((t / d) * 1000);
         }
-        tempo.textContent = mmss(t);
+        if (!audio.paused || t > 0) tempo.textContent = mmss(t);
         if (t >= CTA_EM_SEGUNDOS) mostrarOferta(false);
     });
 
@@ -213,9 +246,7 @@
     audio.addEventListener('error', function () {
         audioComErro = true;
         toque.hidden = true;
-        tempo.textContent = '0:00';
-        // Sem audio, ninguem pode ficar sem o botao.
-        setTimeout(function () { mostrarOferta(false); }, 3000);
+        if (!bolhaAudio.hidden) espera(2500).then(function () { mostrarOferta(false); });
     });
 
     barra.addEventListener('input', function () {
@@ -224,23 +255,55 @@
         audio.currentTime = (barra.value / 1000) * d;
     });
 
-    /* ---------- abertura da conversa ---------- */
+    /* ---------- abertura ---------- */
 
-    var passos = document.querySelectorAll('.msg[data-passo="1"], .msg[data-passo="2"]');
+    // Chamado DENTRO do toque: toca e pausa o audio mudo, o que deixa o
+    // navegador tocar ele com som mais tarde, sem novo toque.
+    function liberarSom() {
+        try {
+            audio.muted = true;
+            var p = audio.play();
+            var volta = function () { audio.pause(); audio.currentTime = 0; audio.muted = false; };
+            if (p && p.then) p.then(volta, function () { audio.muted = false; }); else volta();
+        } catch (e) { audio.muted = false; }
+    }
 
-    setTimeout(function () { mostrar(passos[0]); }, 300);
-    setTimeout(function () { mostrar(passos[1]); setStatus('gravando áudio…'); }, 1200);
-    setTimeout(function () {
-        setStatus('online');
+    function conversa() {
+        var m1 = document.querySelector('.msg[data-passo="1"]');
+        var m2 = document.querySelector('.msg[data-passo="2"]');
+        return espera(400)
+            .then(function () { return digitar(1100); })
+            .then(function () { mostrar(m1); return espera(500); })
+            .then(function () { return digitar(1500); })
+            .then(function () { mostrar(m2); return espera(400); })
+            .then(function () { return digitar(2000, 'gravando áudio…'); })
+            .then(function () {
+                mostrar(bolhaAudio);
+                if (audioComErro) {
+                    // sem audio, ninguem fica sem o botao
+                    return espera(2500).then(function () { return mostrarOferta(false); });
+                }
+                tocar();
+            });
+    }
+
+    function abrir() {
+        if (notif.classList.contains('saindo')) return;
+        liberarSom();
+        notif.classList.add('saindo');
+        setTimeout(function () { notif.hidden = true; }, 300);
+        conversa();
+    }
+
+    // Conferencia: pula a notificacao e mostra tudo de uma vez
+    var modo = q.get('cta');
+    if (modo === '1' || modo === 'down') {
+        notif.hidden = true;
+        ['1', '2'].forEach(function (n) { mostrar(document.querySelector('.msg[data-passo="' + n + '"]')); });
         mostrar(bolhaAudio);
-        rolarAte(bolhaAudio);
+        mostrarOferta(true).then(function () { if (modo === 'down') mostrarDownsell(true); });
+        return;
+    }
 
-        if (q.get('cta') === '1') { mostrarOferta(true); return; }
-        if (audioComErro) return;
-
-        // Tenta tocar sozinho. A maioria dos celulares bloqueia audio com som
-        // sem um toque, entao o aviso "toque no play" fica a mostra.
-        var p = audio.play();
-        if (p && p.catch) p.catch(function () { toque.hidden = false; });
-    }, 2600);
+    notif.addEventListener('click', abrir);
 })();

@@ -15,7 +15,7 @@
       Detalhes, copy e roteiro do audio: README.md desta pasta.
     -->
 
-    <link rel="stylesheet" href="styles.css?v=1">
+    <link rel="stylesheet" href="styles.css?v=2">
 
     <!-- Meta Pixel Code -->
     <script>
@@ -37,6 +37,21 @@
 </head>
 <body>
 <div class="app">
+
+    <!-- Notificacao de entrada. O toque aqui e o que deixa o audio tocar
+         sozinho depois: celular nenhum toca audio com som sem um toque. -->
+    <div class="notif-fundo" id="notif">
+        <button class="notif" id="abrir" type="button">
+            <img src="../images/capa-produto.jpg" alt="" width="44" height="44">
+            <span class="notif-txt">
+                <span class="notif-app">WhatsApp · agora</span>
+                <strong>150 Dinâmicas Natalinas</strong>
+                <span>✅ Pagamento aprovado! E tem uma mensagem pra você…</span>
+            </span>
+        </button>
+        <p class="notif-dica">Toque na notificação para abrir</p>
+    </div>
+
 
     <!-- Cabecalho do WhatsApp -->
     <header class="topo">
@@ -61,19 +76,19 @@
 
         <div class="aviso-cripto">🔒 As mensagens enviadas aqui são sobre o seu pedido das 150 Dinâmicas Natalinas.</div>
 
-        <div class="msg entra rabo" data-passo="1">
+        <div class="msg entra rabo" data-passo="1" hidden>
             <p>✅ <strong>Pagamento aprovado!</strong><br>
             O acesso às suas <strong>150 Dinâmicas Natalinas</strong> já foi enviado para o seu e-mail.</p>
             <span class="hora"></span>
         </div>
 
-        <div class="msg entra" data-passo="2">
+        <div class="msg entra" data-passo="2" hidden>
             <p>Espera, não fecha ainda… 🎄<br>Gravei um áudio rapidinho pra você 👇</p>
             <span class="hora"></span>
         </div>
 
         <!-- Audio -->
-        <div class="msg entra audio" data-passo="3" id="bolha-audio">
+        <div class="msg entra audio" data-passo="3" id="bolha-audio" hidden>
             <div class="audio-linha">
                 <button class="play" id="play" type="button" aria-label="Ouvir o áudio">
                     <svg class="i-play" viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
@@ -91,7 +106,7 @@
                     </span>
                 </div>
             </div>
-            <div class="toque" id="toque">▶ Toque no play para ouvir</div>
+            <div class="toque" id="toque" hidden>▶ Toque no play para ouvir</div>
         </div>
 
         <!-- Oferta: so aparece no ponto certo do audio -->
@@ -109,14 +124,37 @@
                 <li>👨‍👩‍👧‍👦 Para crianças, adultos e a família inteira</li>
                 <li>📩 Chega no mesmo e-mail do seu pedido</li>
             </ul>
-            <p class="oferta-preco">Só nesta página: <strong id="preco">R$ 19,90</strong> <small>no Pix</small></p>
+            <p class="oferta-preco">Para quem acabou de comprar: <strong id="preco">R$ 47,00</strong> <small>no Pix</small></p>
             <a class="cta" id="cta" href="https://visplatform.pro/checkout-fast/50-dinamicas-natalinas-em-video">SIM, QUERO OS 50 VÍDEOS</a>
             <p class="oferta-letra">Pagamento único no Pix · Garantia de 7 dias</p>
             <span class="hora"></span>
         </div>
 
         <div class="recusa" id="recusa" hidden>
-            <a href="https://visplatform.pro/member/courses" id="nao">Não, obrigado. Quero ir para o meu acesso.</a>
+            <button type="button" id="nao">Não, obrigado.</button>
+        </div>
+
+        <!-- Resposta do comprador (bolha verde, como mensagem enviada) -->
+        <div class="msg sai" id="resposta" hidden>
+            <p>Não, obrigado.</p>
+            <span class="hora"></span><span class="vistos" aria-hidden="true">✓✓</span>
+        </div>
+
+        <!-- Downsell -->
+        <div class="msg entra rabo" id="down-texto" hidden>
+            <p>Entendi! 😊 Antes de você ir…<br>
+            Se R$ 47 ficou pesado agora, consigo liberar os <strong>mesmos 50 vídeos</strong> por <strong>R$ 39,90</strong> aqui nesta conversa.</p>
+            <span class="hora"></span>
+        </div>
+        <div class="msg entra oferta oferta-down" id="down-oferta" hidden>
+            <p class="oferta-titulo">50 Dinâmicas Natalinas em Vídeo</p>
+            <p class="oferta-preco"><s>R$ 47,00</s> <strong>R$ 39,90</strong> <small>no Pix</small></p>
+            <a class="cta" id="cta-down" href="https://visplatform.pro/checkout-fast/50-dinamicas-natalinas-em-video-39">QUERO POR R$ 39,90</a>
+            <p class="oferta-letra">Pagamento único no Pix · Garantia de 7 dias</p>
+            <span class="hora"></span>
+        </div>
+        <div class="recusa" id="recusa-final" hidden>
+            <a href="https://visplatform.pro/member/courses" id="ir-acesso">Não, obrigado. Quero ir para o meu acesso.</a>
         </div>
 
         <div class="digitando" id="digitando" hidden>
@@ -135,6 +173,6 @@
 
 <audio id="audio" preload="auto" src="audio/upsell.mp3?v=1"></audio>
 
-<script src="script.js?v=1"></script>
+<script src="script.js?v=2"></script>
 </body>
 </html>
