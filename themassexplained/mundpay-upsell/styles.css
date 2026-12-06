@@ -251,33 +251,32 @@ body {
     text-align: center;
 }
 
-/* Botao vermelho, como o Mateus configurou no painel da VIS (Funis > oferta
-   > Botoes > Recusar). E uma COPIA daquele desenho: o link de recusa e da
-   pagina, nao do widget, entao o painel nao o alcanca. MUDOU NO PAINEL,
-   MUDA AQUI. Quando o widget monta a recusa DELE (vis_next=1 na URL e
-   pedido real), quem vale e a do painel e esta some. */
+/* Recusar: bem menor e apagado, no tom creme da pagina de vendas
+   (--cream-dark #ebe5d9 de themassexplained/assets/styles.css), sem sombra.
+   O destaque e so do GET IT NOW (decisao do Magno, 06/12/2026). Continua
+   legivel e com alvo de toque de 40px. */
 .decline a {
     display: block;
-    width: 100%;
-    min-height: 44px;
-    padding: 14px 18px;
-    border-radius: 10px;
-    background: #e11d2b;
-    color: #fff;
+    width: 72%;
+    margin: 0 auto;
+    min-height: 40px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: #ebe5d9;
+    color: #6b6b6b;
     font-family: 'Montserrat', sans-serif;
-    font-size: 1.02rem;
-    font-weight: 800;
+    font-size: 0.8rem;
+    font-weight: 700;
     line-height: 1.25;
-    letter-spacing: 0.01em;
+    letter-spacing: 0.03em;
     text-transform: uppercase;
     text-decoration: none;
-    box-shadow: 0 6px 16px rgba(225, 29, 43, 0.28);
 }
 
 .decline a:hover,
 .decline a:focus {
-    background: #c4121f;
-    color: #fff;
+    background: #e2dbcd;
+    color: #4a4a4a;
 }
 
 /* --------------------------------------------------------------------------
