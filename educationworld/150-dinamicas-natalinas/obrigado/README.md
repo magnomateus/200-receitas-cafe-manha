@@ -33,8 +33,8 @@ Conferência: `?cta=1` abre direto na oferta; `?cta=down` abre no downsell.
 
 | Item | Onde | Situação |
 |---|---|---|
-| Áudio | `audio/upsell.mp3` | **falta** — gerar no ElevenLabs com o roteiro abaixo |
-| Ponto do botão | `CTA_EM_SEGUNDOS` em `script.js` | 52 (estimado; acertar pelo áudio final) |
+| Áudio | `audio/upsell.mp3` | ElevenLabs, voz "Dani - Warm Brazilian Social Media Voice", Multilingual v2, 64,6 s (03/12) |
+| Ponto do botão | `CTA_EM_SEGUNDOS` em `script.js` | 51,6 s: logo depois da pausa de 51,1–51,6 s, quando começa "Se você quiser, é só tocar no botão verde" (medido com silencedetect) |
 | Checkout do upsell | `href` do `#cta` | `visplatform.pro/checkout-fast/50-dinamicas-natalinas-em-video` (**produto ainda não criado na VIS**) |
 | Preço | texto no HTML e `PRECO_UPSELL`/`PRECO_DOWNSELL` no JS | upsell R$ 47,00 · downsell R$ 39,90 (decisão de 03/12) |
 | Checkout do downsell | `href` do `#cta-down` | `visplatform.pro/checkout-fast/50-dinamicas-natalinas-em-video-39` (**produto ainda não criado na VIS**) |
