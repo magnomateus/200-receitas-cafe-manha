@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<!--
+  ============================================================================
+  DOWNSELL - Liturgical Seasons (EN) - CHECKOUT MUNDPAY ($ 19.90 USD)
+  Rota: themassexplained.shop/mundpay-downsell/
+  Passo 2 (so aparece para quem recusou o upsell de $29.90). Aceitar ou recusar: obrigado da MundPay.
+
+  Estrategia criada em 06/12/2026 na MundPay (produto The Mass Explained >
+  Upsells, integracao "Link"). O script link.js no <head> deixa os links
+  prontos para a compra com 1 clique (sem pedir o cartao de novo).
+  O "sim" e o "nao" sao os links que a propria MundPay entregou - nao trocar.
+
+  PRECO escrito a mao: $19.90 USD = oferta da MundPay. MUDOU LA, MUDA AQUI.
+  Molde visual: kashpay-upsell2/ (mesmo CSS e capa).
+  ============================================================================
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special Price - Liturgical Seasons</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Roboto:wght@400;500;700&family=Poppins:wght@600&display=swap" rel="stylesheet">
+    <!-- MundPay: upsell com 1 clique (uma vez por pagina) -->
+    <script src="https://upsell.mundpay.com/link.js" defer></script>
+    <style>
+      .botao-sim { display:block; width:100%; box-sizing:border-box; margin:16px 0 4px; padding:18px 16px;
+        background:#16a34a; color:#fff; text-align:center; text-decoration:none; font-family:Montserrat,sans-serif;
+        font-weight:800; font-size:18px; letter-spacing:.3px; border-radius:10px; box-shadow:0 6px 18px rgba(22,163,74,.35); }
+      .botao-sim:hover, .botao-sim:focus { background:#12833c; }
+    </style>
+</head>
+<body>
+    <main class="page">
+        <div class="container">
+            <h1 class="headline">Before you go: the same guide for less</h1>
+            <p class="headline-sub">Your purchase is already confirmed. If the previous offer was not for you, you can still add Liturgical Seasons at a lower price — or skip it and keep only what you bought.</p>
+
+            <section class="checkout">
+                <p class="checkout-eyebrow">Optional add-on · lower price</p>
+                <div class="checkout-card">
+                    <div class="price">
+                        <p class="price-value">$19.90 USD</p>
+                        <p class="price-note">One-time payment &middot; Instant access</p>
+                    </div>
+                    <p class="aviso-cobranca">Adding this creates a <strong>new, separate charge of $19.90 USD</strong> on the same card you just used. It does not change the order you already paid for.</p>
+
+                    <a class="botao-sim" href="https://checkout.mundpay.com/upsell-payment?l=01a24baf-c291-739d-af99-9a9ba6053e68">YES, ADD IT FOR $19.90</a>
+
+                    <p class="decline">
+                        <a href="https://checkout.mundpay.com/upsell-payment?l=01a24baf-c291-739d-af99-9a9ba6053e68&amp;action=decline">No thanks, take me to my purchase</a>
+                    </p>
+                </div>
+            </section>
+
+            <p class="highlight">The essential guide to live and understand every liturgical season of the year with faith and depth!</p>
+            <p class="body-text">
+                Get the complete guide to understand Advent, Christmas, Lent, Easter and Ordinary Time,
+                and live the liturgical year just as the Church proposes it.
+            </p>
+            <section class="mockup-wrap">
+                <img src="capa-tiempos-liturgicos.webp"
+                     alt="Liturgical Seasons — guide to the liturgical seasons of the year: Advent, Lent, Easter, Christmas and Ordinary Time."
+                     class="product-cover" width="600" height="600" loading="lazy" decoding="async" />
+            </section>
+            <footer class="footer">✝ The Mass Explained · All rights reserved ©</footer>
+        </div>
+    </main>
+</body>
+</html>
