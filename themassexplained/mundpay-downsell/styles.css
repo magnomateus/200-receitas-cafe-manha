@@ -263,7 +263,7 @@ body {
     padding: 10px 14px;
     border-radius: 8px;
     background: #ebe5d9;
-    color: #6b6b6b;
+    color: #e05a5a;
     font-family: 'Montserrat', sans-serif;
     font-size: 0.8rem;
     font-weight: 700;
@@ -276,7 +276,7 @@ body {
 .decline a:hover,
 .decline a:focus {
     background: #e2dbcd;
-    color: #4a4a4a;
+    color: #c94444;
 }
 
 /* --------------------------------------------------------------------------
