@@ -13,9 +13,9 @@
       celular toca audio com som sem um toque do usuario.
    2. As mensagens chegam uma a uma, cada uma depois de "digitando…".
    3. "gravando áudio…", o audio aparece e comeca a tocar sozinho.
-   4. No ponto CTA_EM_SEGUNDOS: "digitando…" e chega a oferta (R$ 47).
+   4. No ponto CTA_EM_SEGUNDOS: "digitando…" e chega a oferta (R$ 27).
    5. "Não, obrigado" vira uma resposta do comprador e chega o downsell
-      (R$ 39,90); dai sim, o link para o acesso.
+      (R$ 19,90); dai sim, o link para o acesso.
 
    REGRAS
    - A oferta tambem aparece se o audio terminar ou nao carregar, para
@@ -25,9 +25,9 @@
 (function () {
     'use strict';
 
-    var CTA_EM_SEGUNDOS = 51.6;
-    var PRECO_UPSELL = 47.00;
-    var PRECO_DOWNSELL = 39.90;
+    var CTA_EM_SEGUNDOS = 51.4;
+    var PRECO_UPSELL = 27.00;
+    var PRECO_DOWNSELL = 19.90;
     var MOEDA = 'BRL';
     var PRODUTO = {
         content_type: 'product',
