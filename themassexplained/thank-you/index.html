@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<!--
+  OBRIGADO - The Mass Explained (EN) - fim do funil da MundPay
+  Rota: themassexplained.shop/thank-you/
+  E' a "URL da pagina de agradecimento" do produto The Mass Explained na MundPay:
+  para onde a MundPay manda o comprador no fim do funil (aceitou ou recusou o
+  upsell/downsell). Sem ela a MundPay mostrava "Something unexpected happened
+  while processing the offer" depois do downsell (achado de 07/12/2026).
+  Nao dispara Purchase: a compra ja e' marcada pelo pixel do checkout da MundPay.
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank you - The Mass Explained</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="stylesheet" href="styles.css?v=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+      .ok { width:64px; height:64px; border-radius:50%; background:#16a34a; margin:0 auto 18px;
+        display:flex; align-items:center; justify-content:center; }
+      .passos { text-align:left; margin:18px 0 0; padding:0; list-style:none; }
+      .passos li { display:flex; gap:12px; align-items:flex-start; padding:12px 0; border-top:1px solid var(--line);
+        font-size:16px; line-height:1.5; color:var(--ink); }
+      .passos li:first-child { border-top:0; }
+      .num { flex:0 0 28px; height:28px; border-radius:50%; background:var(--burgundy); color:#fff;
+        font-family:Montserrat,sans-serif; font-weight:700; font-size:14px; display:flex; align-items:center; justify-content:center; }
+      .contato { font-weight:700; color:var(--burgundy); word-break:break-all; }
+    </style>
+</head>
+<body>
+    <main class="page">
+        <div class="container">
+            <div class="ok" aria-hidden="true">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+            </div>
+            <h1 class="headline">Thank you! Your order is confirmed.</h1>
+            <p class="headline-sub">Welcome to The Mass Explained. Here is how to get your files.</p>
+
+            <section class="checkout">
+                <div class="checkout-card">
+                    <ul class="passos">
+                        <li><span class="num">1</span><span>Open the email we just sent to the address you used at checkout. It comes from <strong>MundPay</strong>, our payment processor.</span></li>
+                        <li><span class="num">2</span><span>Tap the access link in that email to download everything you bought: the complete book, the 5 bonus guides and any add-ons.</span></li>
+                        <li><span class="num">3</span><span>Didn't get it within 10 minutes? Check your <strong>Spam</strong> and <strong>Promotions</strong> folders.</span></li>
+                        <li><span class="num">4</span><span>Still nothing? Email us at <span class="contato">bmateusmagno@gmail.com</span> with the email you used to buy, and we'll send your files right away.</span></li>
+                    </ul>
+                </div>
+            </section>
+
+            <p class="highlight">May God bless you and your family!</p>
+            <footer class="footer">✝ The Mass Explained · All rights reserved ©</footer>
+        </div>
+    </main>
+</body>
+</html>
