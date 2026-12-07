@@ -11,12 +11,13 @@ da VIS só cobra em cartão salvo (1 clique) e a oferta agora é só PIX
 
 ## Como funciona
 
-1. Abre com uma notificação de WhatsApp ("Pagamento aprovado! E tem uma
-   mensagem pra você…"). **O toque nela é o que deixa o áudio tocar sozinho
-   depois**: nenhum celular toca áudio com som sem um toque do usuário.
-2. As mensagens chegam uma a uma, cada uma depois de "digitando…"; antes do
-   áudio, o status mostra "gravando áudio…". O áudio aparece e começa a tocar
-   sozinho. Se o navegador ainda assim bloquear, aparece "Toque no play".
+1. Abre direto na conversa, sem notificação (decisão de 07/12). As mensagens
+   chegam uma a uma, cada uma depois de "digitando…"; antes do áudio, o status
+   mostra "gravando áudio…". O áudio aparece e tenta tocar sozinho.
+2. **Som bloqueado:** sem um toque do usuário, a maioria dos celulares não
+   toca áudio com som. Nesse caso aparece "▶ Toque no play para ouvir", e o
+   primeiro toque em qualquer lugar da tela já começa o áudio. Se ninguém
+   tocar em 15 s (`SEM_AUDIO_MS`), a oferta aparece mesmo assim.
 3. **A oferta só aparece quando o áudio chega em `CTA_EM_SEGUNDOS`**
    (`script.js`), o ponto em que ele diz "toca no botão verde que apareceu".
    Antes disso, o status vira "digitando…" e a oferta entra como mensagem.

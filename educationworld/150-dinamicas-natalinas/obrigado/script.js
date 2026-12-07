@@ -9,16 +9,18 @@
    - Conferencia: ?cta=1 abre direto na oferta; ?cta=down abre no downsell.
 
    SEQUENCIA
-   1. Notificacao "Pagamento aprovado". O toque nela libera o som: nenhum
-      celular toca audio com som sem um toque do usuario.
+   1. A conversa comeca sozinha, assim que a pagina abre (sem notificacao).
    2. As mensagens chegam uma a uma, cada uma depois de "digitando…".
-   3. "gravando áudio…", o audio aparece e comeca a tocar sozinho.
+   3. "gravando áudio…", o audio aparece e tenta tocar sozinho. O celular
+      pode bloquear som sem um toque: ai aparece "Toque no play" e o
+      primeiro toque em qualquer lugar da tela ja comeca o audio.
    4. No ponto CTA_EM_SEGUNDOS: "digitando…" e chega a oferta (R$ 27).
    5. "Não, obrigado" vira uma resposta do comprador e chega o downsell
       (R$ 19,90); dai sim, o link para o acesso.
 
    REGRAS
-   - A oferta tambem aparece se o audio terminar ou nao carregar, para
+   - A oferta tambem aparece se o audio terminar ou nao carregar, ou se ele
+     nao comecar em SEM_AUDIO_MS (som bloqueado e ninguem tocou), para
      ninguem ficar sem botao. Depois de aparecer, nao some.
    - O comprador sempre chega ao checkout: se o Pixel falhar, o clique segue.
 */
@@ -37,6 +39,7 @@
     var CHAVE = 'natal_track';
     var CAMPOS = ['xcod', 'sck', 'src', 'utm_source', 'utm_campaign', 'utm_medium', 'utm_content', 'utm_term', 'fbclid'];
     var FOLGA = 400;
+    var SEM_AUDIO_MS = 15000;
     var BARRAS = 38;
 
     var q = new URLSearchParams(window.location.search);
@@ -53,7 +56,6 @@
     var recusa = $('recusa');
     var digitando = $('digitando');
     var status = $('status');
-    var notif = $('notif');
 
     var ofertaMostrada = false;
     var downMostrado = false;
@@ -202,9 +204,29 @@
 
     /* ---------- audio ---------- */
 
+    var tocouAlgumaVez = false;
+
+    // Som bloqueado: o primeiro toque em qualquer lugar da tela comeca o audio
+    // (pointerup/touchend/click: sao os eventos que o navegador aceita como
+    // gesto para liberar o som; pointerdown no toque nao vale)
+    var GESTOS = ['pointerup', 'touchend', 'click'];
+    function esperarToque() {
+        toque.hidden = false;
+        var vai = function (e) {
+            if (tocouAlgumaVez) { solta(); return; }
+            if (e.target && e.target.closest && e.target.closest('#play, #toque, a, button, input')) return;
+            if (audio.paused) {
+                var p = audio.play();
+                if (p && p.then) p.then(solta, function () {}); else solta();
+            }
+        };
+        var solta = function () { GESTOS.forEach(function (g) { document.removeEventListener(g, vai, true); }); };
+        GESTOS.forEach(function (g) { document.addEventListener(g, vai, true); });
+    }
+
     function tocar() {
         var p = audio.play();
-        if (p && p.catch) p.catch(function () { toque.hidden = false; });
+        if (p && p.catch) p.catch(esperarToque);
     }
 
     function tocarOuPausar() {
@@ -220,6 +242,7 @@
     });
 
     audio.addEventListener('play', function () {
+        tocouAlgumaVez = true;
         bolhaAudio.classList.add('tocando', 'ouvido');
         toque.hidden = true;
     });
@@ -257,17 +280,6 @@
 
     /* ---------- abertura ---------- */
 
-    // Chamado DENTRO do toque: toca e pausa o audio mudo, o que deixa o
-    // navegador tocar ele com som mais tarde, sem novo toque.
-    function liberarSom() {
-        try {
-            audio.muted = true;
-            var p = audio.play();
-            var volta = function () { audio.pause(); audio.currentTime = 0; audio.muted = false; };
-            if (p && p.then) p.then(volta, function () { audio.muted = false; }); else volta();
-        } catch (e) { audio.muted = false; }
-    }
-
     function conversa() {
         var m1 = document.querySelector('.msg[data-passo="1"]');
         var m2 = document.querySelector('.msg[data-passo="2"]');
@@ -284,26 +296,19 @@
                     return espera(2500).then(function () { return mostrarOferta(false); });
                 }
                 tocar();
+                // som bloqueado e ninguem tocou: a oferta aparece mesmo assim
+                espera(SEM_AUDIO_MS).then(function () { if (!tocouAlgumaVez) mostrarOferta(false); });
             });
     }
 
-    function abrir() {
-        if (notif.classList.contains('saindo')) return;
-        liberarSom();
-        notif.classList.add('saindo');
-        setTimeout(function () { notif.hidden = true; }, 300);
-        conversa();
-    }
-
-    // Conferencia: pula a notificacao e mostra tudo de uma vez
+    // Conferencia: mostra tudo de uma vez
     var modo = q.get('cta');
     if (modo === '1' || modo === 'down') {
-        notif.hidden = true;
         ['1', '2'].forEach(function (n) { mostrar(document.querySelector('.msg[data-passo="' + n + '"]')); });
         mostrar(bolhaAudio);
         mostrarOferta(true).then(function () { if (modo === 'down') mostrarDownsell(true); });
         return;
     }
 
-    notif.addEventListener('click', abrir);
+    conversa();
 })();
