@@ -34,8 +34,8 @@ Conferência: `?cta=1` abre direto na oferta; `?cta=down` abre no downsell.
 
 | Item | Onde | Situação |
 |---|---|---|
-| Áudio | `audio/upsell.mp3` | ElevenLabs, voz "Dani - Warm Brazilian Social Media Voice", Multilingual v2, velocidade 1.0, 63,7 s, falando "vinte e sete reais" (07/12; conferido por transcrição) |
-| Ponto do botão | `CTA_EM_SEGUNDOS` em `script.js` | 51,4 s: logo depois da pausa de 50,9–51,4 s, quando começa "Se você quiser, é só tocar no botão verde" (medido com silencedetect) |
+| Áudio | `audio/upsell.mp3` | ElevenLabs, voz "Dani - Warm Brazilian Social Media Voice", Multilingual v2, mais animada: velocidade 1.12, stability 0.32, style 0.45, texto com exclamações; 59,3 s, falando "vinte e sete reais" (07/12; conferido por transcrição) |
+| Ponto do botão | `CTA_EM_SEGUNDOS` em `script.js` | 47,8 s: fim da pausa de 47,0–47,8 s, quando começa "Se você quiser, é só tocar no botão verde" (silencedetect + alinhamento do ElevenLabs) |
 | Checkout do upsell | `href` do `#cta` | `visplatform.pro/checkout-fast/50-dinamicas-natalinas-em-video` (**produto ainda não criado na VIS**) |
 | Preço | texto no HTML e `PRECO_UPSELL`/`PRECO_DOWNSELL` no JS | upsell R$ 27,00 · downsell R$ 19,90 (decisão de 07/12; antes R$ 47 / R$ 39,90) |
 | Checkout do downsell | `href` do `#cta-down` | `visplatform.pro/checkout-fast/50-dinamicas-natalinas-em-video-downsell` (**produto ainda não criado na VIS**) |

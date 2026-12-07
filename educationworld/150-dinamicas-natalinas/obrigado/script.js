@@ -27,7 +27,7 @@
 (function () {
     'use strict';
 
-    var CTA_EM_SEGUNDOS = 51.4;
+    var CTA_EM_SEGUNDOS = 47.8;
     var PRECO_UPSELL = 27.00;
     var PRECO_DOWNSELL = 19.90;
     var MOEDA = 'BRL';
