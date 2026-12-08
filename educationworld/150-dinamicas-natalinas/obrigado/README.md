@@ -21,9 +21,10 @@ da VIS só cobra em cartão salvo (1 clique) e a oferta agora é só PIX
 3. **A oferta só aparece quando o áudio chega em `CTA_EM_SEGUNDOS`**
    (`script.js`), o ponto em que ele diz "toca no botão verde que apareceu".
    Antes disso, o status vira "digitando…" e a oferta entra como mensagem.
-4. Também aparece se o áudio terminar, ou se o arquivo não carregar (3 s
+4. **Não dá para pular o áudio para a frente** (decisão de 08/12): a barra e qualquer outro jeito de avançar voltam para o ponto mais longe já ouvido; voltar para trás pode. A oferta usa esse ponto, não a posição da barra.
+5. Também aparece se o áudio terminar, ou se o arquivo não carregar (3 s
    depois), para ninguém ficar sem botão. Depois de aparecer, não some.
-5. **Downsell:** "Não, obrigado." vira uma mensagem verde do comprador, e
+6. **Downsell:** "Não, obrigado." vira uma mensagem verde do comprador, e
    chega a resposta: os mesmos 50 vídeos por R$ 19,90. Só depois aparece
    "Não, obrigado. Quero ir para o meu acesso" →
    `https://visplatform.pro/member/courses`.

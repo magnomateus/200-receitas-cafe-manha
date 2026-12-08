@@ -249,14 +249,22 @@
 
     audio.addEventListener('pause', function () { bolhaAudio.classList.remove('tocando'); });
 
+    // Nao deixa pular o audio para a frente: so volta para o que ja ouviu.
+    // ouvidoAte e o ponto mais longe alcancado tocando normalmente.
+    var ouvidoAte = 0;
+    audio.addEventListener('seeking', function () {
+        if (audio.currentTime > ouvidoAte + 0.3) audio.currentTime = ouvidoAte;
+    });
+
     audio.addEventListener('timeupdate', function () {
         var d = audio.duration, t = audio.currentTime;
+        if (!audio.seeking && t > ouvidoAte && t - ouvidoAte < 1.5) ouvidoAte = t;
         if (isFinite(d) && d > 0) {
             pintarOndas(t / d);
             barra.value = Math.round((t / d) * 1000);
         }
         if (!audio.paused || t > 0) tempo.textContent = mmss(t);
-        if (t >= CTA_EM_SEGUNDOS) mostrarOferta(false);
+        if (ouvidoAte >= CTA_EM_SEGUNDOS) mostrarOferta(false);
     });
 
     audio.addEventListener('ended', function () {
@@ -275,7 +283,13 @@
     barra.addEventListener('input', function () {
         var d = audio.duration;
         if (!isFinite(d) || d <= 0) return;
-        audio.currentTime = (barra.value / 1000) * d;
+        var alvo = (barra.value / 1000) * d;
+        if (alvo > ouvidoAte) {
+            // para a frente nao: a barra volta para onde o audio esta
+            barra.value = Math.round((audio.currentTime / d) * 1000);
+            return;
+        }
+        audio.currentTime = alvo;
     });
 
     /* ---------- abertura ---------- */
