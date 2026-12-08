@@ -26,8 +26,8 @@ da VIS só cobra em cartão salvo (1 clique) e a oferta agora é só PIX
    depois), para ninguém ficar sem botão. Depois de aparecer, não some.
 6. **Downsell:** "Não, obrigado." vira uma mensagem verde do comprador, e
    chega a resposta: os mesmos 50 vídeos por R$ 19,90. Só depois aparece
-   "Não, obrigado. Quero ir para o meu acesso" →
-   `https://visplatform.pro/member/courses`.
+   "Não, obrigado. Continuar" → `../upsell-app/` (upsell 2, o app
+   Animador da Festa; desde 08/12).
 
 Conferência: `?cta=1` abre direto na oferta; `?cta=down` abre no downsell.
 

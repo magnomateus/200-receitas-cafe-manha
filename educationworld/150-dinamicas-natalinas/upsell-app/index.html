@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#008069">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Mais uma coisa — Animador da Festa</title>
+    <!--
+      UPSELL 2 das 150 Dinamicas Natalinas: o app "Animador da Festa"
+      (R$ 19,90; downsell R$ 12,90), no mesmo estilo de conversa de WhatsApp
+      do upsell 1 (../obrigado/), com VIDEO no lugar do audio.
+      Detalhes e funil: README.md desta pasta.
+    -->
+    <link rel="stylesheet" href="styles.css?v=2">
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '2275808619647912');
+    fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=2275808619647912&amp;ev=PageView&amp;noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
+</head>
+<body>
+<div class="app">
+
+    <header class="topo">
+        <span class="voltar" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M12 4l1.4 1.4L7.8 11H20v2H7.8l5.6 5.6L12 20l-8-8z"/></svg>
+        </span>
+        <img class="foto" src="../images/capa-produto.jpg" alt="" width="40" height="40">
+        <div class="quem">
+            <strong>150 Dinâmicas Natalinas</strong>
+            <span class="status" id="status">online</span>
+        </div>
+        <span class="icones" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11z"/></svg>
+            <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+            <svg viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="5" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="19" r="2" fill="currentColor"/></svg>
+        </span>
+    </header>
+
+    <main class="conversa" id="conversa">
+        <div class="data"><span>HOJE</span></div>
+
+        <div class="msg entra rabo" data-passo="1" hidden>
+            <p>Mais uma coisa antes de você ir… 🎄</p>
+            <span class="hora"></span>
+        </div>
+
+        <div class="msg entra" data-passo="2" hidden>
+            <p>Olha o que a gente criou pra deixar a sua festa ainda mais fácil 👇</p>
+            <span class="hora"></span>
+        </div>
+
+        <!-- Video -->
+        <div class="msg entra video-msg" id="bolha-video" hidden>
+            <div class="tela">
+                <video id="video" playsinline muted preload="auto" poster="video/poster.jpg" src="video/app.mp4?v=1"></video>
+                <button class="pausa" id="pausa" type="button" aria-label="Continuar o vídeo" hidden><span><svg viewBox="0 0 24 24" width="34" height="34"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></span></button>
+                <button class="som" id="som" type="button">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
+                    Seu vídeo já começou.<br>Toque para ouvir
+                </button>
+                <span class="selo-tempo"><svg viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11z"/></svg><span id="tempo">0:35</span></span>
+                <div class="progresso"><i id="prog"></i></div>
+            </div>
+            <span class="hora"></span>
+        </div>
+
+        <!-- Oferta -->
+        <div class="msg entra oferta" id="oferta" hidden>
+            <div class="oferta-capa capa-app"><img src="images/capa-app.jpg" alt="O app Animador da Festa aberto no celular, com a roleta de dinâmicas"></div>
+            <p class="oferta-titulo">Animador da Festa: o app das 150 Dinâmicas</p>
+            <ul class="oferta-lista">
+                <li>🎡 Roleta que sorteia a próxima brincadeira</li>
+                <li>📋 Passo a passo de cada dinâmica na tela</li>
+                <li>🏆 Placar das equipes e cronômetro com som</li>
+                <li>🎁 Amigo secreto sem papelzinho</li>
+                <li>📱 Abre direto no celular</li>
+            </ul>
+            <p class="oferta-preco">Para quem acabou de comprar: <strong>R$ 19,90</strong> <small>no Pix</small></p>
+            <a class="cta" id="cta" href="https://visplatform.pro/checkout-fast/animador-da-festa">SIM, QUERO O APP</a>
+            <p class="oferta-letra">Pagamento único no Pix · Garantia de 7 dias</p>
+            <span class="hora"></span>
+        </div>
+
+        <div class="recusa" id="recusa" hidden>
+            <button type="button" id="nao">Não, obrigado.</button>
+        </div>
+
+        <div class="msg sai" id="resposta" hidden>
+            <p>Não, obrigado.</p>
+            <span class="hora"></span><span class="vistos" aria-hidden="true">✓✓</span>
+        </div>
+        <!-- Downsell -->
+        <div class="msg entra rabo" id="down-texto" hidden>
+            <p>Entendi! 😊 Antes de você ir…<br>
+            Como você já é cliente, consigo liberar o <strong>mesmo app</strong> por <strong>R$ 12,90</strong> aqui nesta conversa. É o último valor que consigo fazer.</p>
+            <span class="hora"></span>
+        </div>
+        <div class="msg entra oferta oferta-down" id="down-oferta" hidden>
+            <p class="oferta-titulo">Animador da Festa: o app das 150 Dinâmicas</p>
+            <p class="oferta-preco"><s>R$ 19,90</s> <strong>R$ 12,90</strong> <small>no Pix</small></p>
+            <a class="cta" id="cta-down" href="https://visplatform.pro/checkout-fast/animador-da-festa-downsell">QUERO POR R$ 12,90</a>
+            <p class="oferta-letra">Pagamento único no Pix · Garantia de 7 dias</p>
+            <span class="hora"></span>
+        </div>
+        <div class="recusa" id="recusa-final" hidden>
+            <a href="https://visplatform.pro/member/courses" id="ir-acesso">Não, obrigado. Quero ir para o meu acesso.</a>
+        </div>
+
+        <div class="digitando" id="digitando" hidden><span></span><span></span><span></span></div>
+    </main>
+
+    <footer class="rodape" aria-hidden="true">
+        <div class="campo">😊 <span>Mensagem</span></div>
+        <div class="mic-grande">
+            <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11z"/></svg>
+        </div>
+    </footer>
+</div>
+<script src="script.js?v=2"></script>
+</body>
+</html>
