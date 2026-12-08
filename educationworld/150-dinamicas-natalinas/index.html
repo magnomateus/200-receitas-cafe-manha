@@ -13,7 +13,7 @@
   deploy/MIGRACAO-educationworld.md.
 
   CHECKOUT: VIS (visplatform.pro/checkout-fast/...), tres ofertas:
-    premium    R$ 34,90   botao "GARANTIR PLANO PREMIUM"
+    premium    R$ 29,90   botao "GARANTIR PLANO PREMIUM"
     exclusivo  R$ 17,90   popup que abre ao clicar no plano basico
     basico     R$  9,90   link "Quero o basico", dentro do popup
 
@@ -73,7 +73,7 @@
       "description": "E-book digital com 150 dinâmicas natalinas para toda a família",
       "offers": {
         "@type": "Offer",
-        "price": "34.90",
+        "price": "29.90",
         "priceCurrency": "BRL",
         "availability": "https://schema.org/InStock"
       },
@@ -311,7 +311,7 @@
 
                     <div class="plan-price">
                         <span class="price-from-small">De R$147,00 por...</span>
-                        <span class="price-value">R$ 34,90</span>
+                        <span class="price-value">R$ 29,90</span>
                         <span class="price-payment">À VISTA</span>
                     </div>
 
@@ -512,7 +512,7 @@
             </p>
 
             <p class="final-price-text">
-                Por apenas <strong>R$34,90</strong>
+                Por apenas <strong>R$29,90</strong>
             </p>
 
             <div class="countdown-timer">
@@ -586,8 +586,8 @@
 
       // O preco sai do slug do checkout. O ViewContent usa o da oferta
       // principal, que e o card premium.
-      var PRECOS = { '-premium': 34.90, '-exclusivo': 17.90, '-basico': 9.90 };
-      var PRINCIPAL = 34.90;
+      var PRECOS = { '-premium': 29.90, '-exclusivo': 17.90, '-basico': 9.90 };
+      var PRINCIPAL = 29.90;
 
       function precoDe(u) {
         for (var k in PRECOS) if (u.pathname.indexOf(k) !== -1) return PRECOS[k];

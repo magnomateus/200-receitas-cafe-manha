@@ -28,7 +28,7 @@ iframe do Vimeo (`1143326288`), não o arquivo local.
 
 | Oferta | Preço | Onde |
 |---|---|---|
-| `150-dinamicas-natalinas-premium` | R$ 34,90 | botão **GARANTIR PLANO PREMIUM** |
+| `150-dinamicas-natalinas-premium` | R$ 29,90 (era R$ 34,90 até 07/12) | botão **GARANTIR PLANO PREMIUM** |
 | `150-dinamicas-natalinas-exclusivo` | R$ 17,90 | popup, botão **QUERO ESTA OFERTA!** |
 | `150-dinamicas-natalinas-basico` | R$ 9,90 | popup, link **Quero o básico** |
 
@@ -57,8 +57,8 @@ O bloco de eventos fica no fim do `<body>`, com o comentário explicando as duas
 diferenças em relação ao padrão das outras páginas:
 
 **1. Cada oferta manda o seu preço.** O `InitiateCheckout` lê o preço do slug do
-checkout (`-premium` 34,90, `-exclusivo` 17,90, `-basico` 9,90). Mandar um valor
-único faria o Meta otimizar para o número errado. O `ViewContent` usa 34,90, a
+checkout (`-premium` 29,90, `-exclusivo` 17,90, `-basico` 9,90). Mandar um valor
+único faria o Meta otimizar para o número errado. O `ViewContent` usa 29,90, a
 oferta principal.
 
 **2. A saída para o checkout é adiada em 400ms.** Um `track` comum do `fbq` sai
@@ -80,7 +80,7 @@ que a página **pede**:
 
 - na carga: `init` com o pixel certo, `PageView`, e `ViewContent` 1× com
   `value: 34.9, currency: BRL`
-- os três cliques disparam `InitiateCheckout` com 34,90 / 17,90 / 9,90, cada um
+- os três cliques disparam `InitiateCheckout` com 29,90 / 17,90 / 9,90, cada um
   indo para o slug certo, adiando 433–516ms
 - entrando com `?utm_source=facebook&utm_campaign=natal26&xcod=ABC123`, o destino
   sai com `src=facebook`, `sck=ABC123` e a `utm_campaign` preservada
