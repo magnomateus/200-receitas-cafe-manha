@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#3a0409">
+<title>Seu amigo secreto 🎁</title>
+<link rel="icon" href="favicon-32.png">
+<style>
+@font-face{font-family:Fredoka;font-weight:300 700;font-display:swap;src:url(fonts/fredoka.woff2) format("woff2")}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:#160103}
+body{min-height:100dvh;display:grid;place-items:center;text-align:center;padding:24px;color:#fff;font:16px/1.5 system-ui,sans-serif;overflow:hidden;
+  background:radial-gradient(70% 50% at 50% 40%,#8c0a16 0%,#3a0409 60%,#160103 100%)}
+#fx,#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}#fx{z-index:5}
+main{position:relative;z-index:2;width:100%;max-width:420px}
+.who{font:700 22px Fredoka,sans-serif;color:#ffe9b0;margin:0}
+.gift{width:min(62vw,240px);margin:18px auto 10px;cursor:pointer;display:block;overflow:visible;outline:none}
+.gift:focus-visible{filter:drop-shadow(0 0 14px #f6c453)}
+.gift.idle{animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-2deg)}}
+.gift.shake{animation:gs .5s ease-in-out}
+@keyframes gs{20%{transform:rotate(-8deg)}40%{transform:rotate(8deg)}60%{transform:rotate(-5deg)}80%{transform:rotate(4deg)}}
+.lid{transition:transform .7s cubic-bezier(.2,1.3,.4,1),opacity .7s;transform-box:fill-box;transform-origin:50% 100%}
+.gift.open .lid{transform:translate(0,-80px) rotate(-24deg);opacity:0}
+.name{font:700 clamp(38px,12vw,62px)/1.05 Fredoka,sans-serif;text-shadow:0 0 24px #f6c453,0 4px 0 #5e0610;min-height:64px;transform:scale(0);transition:transform .6s cubic-bezier(.3,1.7,.5,1);overflow-wrap:anywhere}
+.name.on{transform:none}
+.hint{color:#ffd9d9;font-weight:800;margin:6px 0 0}
+.foot{margin:34px 0 0;color:#ffd9d999;font-size:13px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<main>
+  <p class="who" id="who">Seu amigo secreto é…</p>
+  <svg class="gift idle" id="gift" viewBox="0 0 200 200" role="button" tabindex="0" aria-label="Abrir o presente">
+    <defs><linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4a55"/><stop offset="1" stop-color="#8c0a16"/></linearGradient><linearGradient id="gg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b9801d"/><stop offset=".5" stop-color="#fff0b3"/><stop offset="1" stop-color="#b9801d"/></linearGradient></defs>
+    <ellipse cx="100" cy="186" rx="70" ry="9" fill="#0007"/>
+    <rect x="34" y="92" width="132" height="92" rx="8" fill="url(#gb)"/><rect x="90" y="92" width="20" height="92" fill="url(#gg)"/><rect x="34" y="92" width="132" height="10" fill="#0003"/>
+    <g class="lid"><rect x="26" y="70" width="148" height="28" rx="7" fill="url(#gb)" stroke="#6e0712" stroke-width="2"/><rect x="90" y="70" width="20" height="28" fill="url(#gg)"/>
+      <path d="M100 70c-16-30-48-26-40-6 5 12 26 9 40 6zM100 70c16-30 48-26 40-6-5 12-26 9-40 6z" fill="url(#gg)" stroke="#7a4f0c" stroke-width="2"/><circle cx="100" cy="68" r="8" fill="#f6c453" stroke="#7a4f0c" stroke-width="2"/></g>
+  </svg>
+  <div class="name" id="name"></div>
+  <p class="hint" id="hint">Toque no presente para abrir</p>
+  <p class="foot">Sorteado com o Animador da Festa 🎄</p>
+</main>
+<canvas id="fx" aria-hidden="true"></canvas>
+<script>
+{
+const $=s=>document.getElementById(s);
+const dec=c=>{try{if(!/^#?\s*NOEL-/i.test(c.trim()))return null;let b=c.trim().replace(/^#/,'').replace(/^NOEL-/i,'').replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';const r=[...decodeURIComponent(escape(atob(b)))].reverse().join('');return r.trim()&&!/[\u0000-\u001f]/.test(r)?r:null}catch(e){return null}};
+const nome=dec(decodeURIComponent(location.hash||''));
+let open=false,ac=null;
+function snd(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(navigator.audioSession)navigator.audioSession.type='playback';ac.resume();
+  const t0=ac.currentTime,tone=(f,t,d,v,f2)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(f,t0+t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+t+d);g.gain.setValueAtTime(0,t0+t);g.gain.linearRampToValueAtTime(v,t0+t+.01);g.gain.exponentialRampToValueAtTime(.001,t0+t+d);o.connect(g);g.connect(ac.destination);o.start(t0+t);o.stop(t0+t+d+.05)};
+  tone(400,0,.7,.1,1800);for(let i=0;i<7;i++){tone(1046.5*Math.pow(1.122,i),.25+i*.07,1.1,.07)}}catch(e){}}
+function burst(x,y){const cv=$('fx'),c=cv.getContext('2d'),d=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*d;cv.height=innerHeight*d;c.setTransform(d,0,0,d,0,0);
+  const C=['#ff3b47','#ffd54a','#2ee68a','#fff','#f6c453'];let P=[...Array(140)].map((_,i)=>{const a=Math.random()*6.28,v=4+Math.random()*9;return{x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-6,w:5+Math.random()*7,h:3+Math.random()*5,r:Math.random()*6,c:C[i%5],t:0}});
+  (function st(){c.clearRect(0,0,innerWidth,innerHeight);P=P.filter(p=>p.t<170);for(const p of P){p.t++;p.vy+=.28;p.vx*=.985;p.vy*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=.15;c.save();c.translate(p.x,p.y);c.rotate(p.r);c.globalAlpha=Math.min(1,(170-p.t)/40);c.fillStyle=p.c;c.fillRect(-p.w/2,-p.h/2,p.w,p.h);c.restore()}if(P.length)requestAnimationFrame(st)})()}
+function abrir(){if(open||!nome)return;open=true;const g=$('gift');g.classList.remove('idle');g.classList.add('shake');
+  setTimeout(()=>{g.classList.remove('shake');g.classList.add('open');snd();$('name').textContent=nome;$('name').classList.add('on');$('hint').textContent='Guarde segredo! 🤫';const r=g.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height*.4);try{navigator.vibrate&&navigator.vibrate(80)}catch(e){}},520)}
+if(!nome){$('who').textContent='Esse link chegou incompleto';$('hint').textContent='Peça para quem organizou o amigo secreto mandar de novo.';$('gift').classList.remove('idle')}
+addEventListener('hashchange',()=>location.reload());$('gift').onclick=abrir;$('gift').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();abrir()}};
+/* neve */
+{const cv=$('snow'),x=cv.getContext('2d');let W,H;const rs=()=>{const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0)};rs();addEventListener('resize',rs);
+ const F=[...Array(60)].map(()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:.8+Math.random()*2.4,s:.3+Math.random()*.8,w:Math.random()*6}));
+ (function l(t){x.clearRect(0,0,W,H);for(const f of F){f.y+=f.s;f.x+=Math.sin(t/1500+f.w)*.3;if(f.y>H+5){f.y=-5;f.x=Math.random()*W}x.beginPath();x.fillStyle=`rgba(255,255,255,${.25+f.r/6})`;x.arc(f.x,f.y,f.r,0,7);x.fill()}if(!matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(l)})(0)}
+}
+</script>
+</body>
+</html>
