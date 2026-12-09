@@ -515,6 +515,9 @@
         var sckVal = p.xcod || p.sck;               // sck = xcod (ou sck explicito)
         if (sckVal) toAdd.sck = sckVal;
         if (p.utm_source) toAdd.src = p.utm_source; // src = utm_source
+        // 09/12/2026: o fbclid segue para o checkout (Kiwify): o pixel de la monta o _fbc
+        // com ele, e o Purchase casa melhor com o clique do anuncio.
+        if (p.fbclid) toAdd.fbclid = p.fbclid;
         ['utm_source','utm_campaign','utm_medium','utm_content','utm_term'].forEach(function (k) {
           if (p[k]) toAdd[k] = p[k];                // repassa os utm_* presentes
         });
