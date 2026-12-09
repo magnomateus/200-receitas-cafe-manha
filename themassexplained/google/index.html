@@ -18,7 +18,10 @@
   ============================================================================
 -->
 <!DOCTYPE html>
-<!-- 06/12/2026: CHECKOUT ATIVO = MUNDPAY (https://checkout.mundpay.com/01a23891-984f-72f2-bac0-51cb0cde3b09). A Hotmart foi perdida;
+<!-- 09/12/2026: CHECKOUT ATIVO = KIWIFY (https://pay.kiwify.com/xARcnU6), no lugar da MundPay. Os botoes
+     apontam para a Kiwify; o decorador de UTM (utm_*, src, sck) e o InitiateCheckout cobrem pay.kiwify.com.
+     Funil na Kiwify: pagina de obrigado -> /kiwify-upsell/ -> /kiwify-downsell/. -->
+<!-- 06/12/2026 (antigo): CHECKOUT = MUNDPAY (https://checkout.mundpay.com/01a23891-984f-72f2-bac0-51cb0cde3b09). A Hotmart foi perdida;
      os links antigos da Hotmart foram trocados pela MundPay nos botoes. Esta rota nao
      tem decorador proprio (as UTMs seguem pela UTMify). ATENCAO: a conversao do Google
      vinha da integracao Hotmart <-> Google Ads, que NAO existe na MundPay. -->
@@ -327,7 +330,7 @@
                     <p class="price-installments">(You can pay in your local currency)</p>
                 </div>
 
-                <a href="https://checkout.mundpay.com/01a23891-984f-72f2-bac0-51cb0cde3b09" class="btn btn-primary btn-cta-main pulse" id="cta-main">
+                <a href="https://pay.kiwify.com/xARcnU6" class="btn btn-primary btn-cta-main pulse" id="cta-main">
                     GET<br>THE MASS EXPLAINED ✝️
                 </a>
 
@@ -443,7 +446,7 @@
             <h2 class="final-title">Don't Miss This Opportunity!</h2>
             <p class="final-subtitle">Transform the way you experience the Holy Mass</p>
 
-            <a href="https://checkout.mundpay.com/01a23891-984f-72f2-bac0-51cb0cde3b09" id="cta-final" class="btn btn-primary btn-cta-final pulse">
+            <a href="https://pay.kiwify.com/xARcnU6" id="cta-final" class="btn btn-primary btn-cta-final pulse">
                 GET THE MASS EXPLAINED FOR $9.90 USD ✝️
             </a>
         </div>
