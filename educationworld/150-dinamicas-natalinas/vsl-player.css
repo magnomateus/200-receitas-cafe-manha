@@ -1,0 +1,134 @@
+/* ==========================================================================
+   VSL - player proprio por cima do Vimeo (10/12/2026)
+   Comeca mudo e em loop; botao de som no meio; ao clicar, volta do inicio
+   com audio. Sem os controles do Vimeo: so uma barra de progresso embaixo.
+   ========================================================================== */
+
+/* A capa cobre o video inteiro: nenhum clique chega aos controles do Vimeo. */
+.vsl-player .vsl-capa {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Botao de som, no meio do video */
+.vsl-player .vsl-som {
+    position: absolute;
+    z-index: 7;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 74%;
+    max-width: 280px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 18px 16px 16px;
+    border: 3px solid var(--text-white, #fff);
+    border-radius: 18px;
+    background: rgba(196, 30, 58, 0.93);
+    color: var(--text-white, #fff);
+    font-family: inherit;
+    text-align: center;
+    line-height: 1.2;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    animation: vslPulso 1.6s ease-in-out infinite;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.vsl-player .vsl-som svg {
+    width: 46px;
+    height: 46px;
+}
+
+.vsl-player .vsl-som-titulo {
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.vsl-player .vsl-som-sub {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* Icone de pausado / assistir de novo (so aparece com o som ligado) */
+.vsl-player .vsl-estado {
+    position: absolute;
+    z-index: 6;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-white, #fff);
+    font-size: 15px;
+    font-weight: 700;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+    pointer-events: none;
+}
+
+.vsl-player .vsl-estado-icone {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.vsl-player .vsl-estado-icone svg {
+    width: 34px;
+    height: 34px;
+}
+
+.vsl-player .vsl-som[hidden],
+.vsl-player .vsl-estado[hidden] {
+    display: none;
+}
+
+/* Barra de progresso: o preenchido e o que ja passou, o resto e o que falta */
+.vsl-player .vsl-barra {
+    position: absolute;
+    z-index: 6;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 9px;
+    background: rgba(255, 255, 255, 0.28);
+    pointer-events: none;
+}
+
+.vsl-player .vsl-barra-cheia {
+    height: 100%;
+    width: 0;
+    background: var(--primary-gold, #f4c430);
+    transition: width 0.25s linear;
+}
+
+/* Se a API do Vimeo nao carregar, some tudo e fica o player normal do Vimeo */
+.vsl-player.vsl-sem-api .vsl-capa,
+.vsl-player.vsl-sem-api .vsl-som,
+.vsl-player.vsl-sem-api .vsl-estado,
+.vsl-player.vsl-sem-api .vsl-barra {
+    display: none;
+}
+
+@keyframes vslPulso {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); }
+    50%      { transform: translate(-50%, -50%) scale(1.05); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .vsl-player .vsl-som { animation: none; }
+}
