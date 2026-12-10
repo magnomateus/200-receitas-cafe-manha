@@ -116,6 +116,16 @@
     transition: width 0.25s linear;
 }
 
+/* Tela de fim: fundo escuro por cima do ultimo quadro, atras do "Assistir de novo" */
+.vsl-player.vsl-fim::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    background: rgba(10, 30, 10, 0.88);
+    pointer-events: none;
+}
+
 /* Se a API do Vimeo nao carregar, some tudo e fica o player normal do Vimeo */
 .vsl-player.vsl-sem-api .vsl-capa,
 .vsl-player.vsl-sem-api .vsl-som,

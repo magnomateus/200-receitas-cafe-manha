@@ -62,6 +62,7 @@
 
     function doInicioComSom() {
         acabou = false;
+        box.classList.remove('vsl-fim');
         mostraEstado(null);
         barra.style.width = '0%';
         // tudo dentro do mesmo clique, para o navegador aceitar o audio
@@ -77,9 +78,28 @@
         });
     }
 
+    // O Vimeo mostra a tela final dele ("Mais de ...", outros videos) quando o
+    // video termina. Para ela nunca aparecer, o player para um instante antes:
+    // mudo, volta ao inicio (loop); com som, para no ultimo quadro.
+    var MARGEM_FIM = 0.4;
+
+    function chegouAoFim() {
+        if (!comSom) {
+            p.setCurrentTime(0).then(function () { return p.play(); }).catch(function () {});
+            return;
+        }
+        if (acabou) return;
+        acabou = true;
+        p.pause().catch(function () {});
+        barra.style.width = '100%';
+        box.classList.add('vsl-fim');
+        mostraEstado('fim');
+    }
+
     p.on('timeupdate', function (e) {
         var pct = e && e.percent ? e.percent * 100 : 0;
         barra.style.width = Math.min(100, Math.max(0, pct)) + '%';
+        if (e && e.duration && e.seconds >= e.duration - MARGEM_FIM) chegouAoFim();
     });
 
     p.on('play', function () {
@@ -90,16 +110,8 @@
         if (comSom && !acabou) mostraEstado('pausado');
     });
 
-    p.on('ended', function () {
-        if (!comSom) {
-            // ainda mudo: recomeca sozinho (previa em loop)
-            p.setCurrentTime(0).then(function () { return p.play(); }).catch(function () {});
-            return;
-        }
-        acabou = true;
-        barra.style.width = '100%';
-        mostraEstado('fim');
-    });
+    // reserva, se o timeupdate perder o ultimo instante
+    p.on('ended', chegouAoFim);
 
     som.addEventListener('click', function (ev) {
         ev.stopPropagation();
