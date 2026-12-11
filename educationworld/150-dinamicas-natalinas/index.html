@@ -63,6 +63,7 @@
 
     <!-- Stylesheet -->
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="vsl-player.css?v=2">
 
     <!-- Schema Markup -->
     <script type="application/ld+json">
@@ -146,18 +147,35 @@
                 150 DINÂMICAS NATALINAS que <span class="highlight-red">Vão Divertir, Reunir a Família e Criar Memórias Inesquecíveis.</span> Transforme o Natal em uma Noite Especial de Verdade com as pessoas que você ama
             </p>
 
-            <!-- VSL - Vídeo Vimeo -->
+            <!-- VSL - Vimeo com player proprio (vsl-player.css / vsl-player.js, 10/12/2026):
+                 comeca mudo em loop, botao de som no meio volta do inicio com audio,
+                 sem controles do Vimeo, so a barra de progresso. -->
             <div class="vsl-container">
-                <div class="vimeo-wrapper">
+                <div class="vimeo-wrapper vsl-player" id="vsl-player">
                     <iframe
-                        src="https://player.vimeo.com/video/1143326288?badge=0&autopause=0&player_id=0&app_id=58479&title=0&byline=0&portrait=0"
+                        id="vsl-iframe"
+                        src="https://player.vimeo.com/video/1143326288?autoplay=1&amp;muted=1&amp;controls=0&amp;playsinline=1&amp;loop=0&amp;autopause=0&amp;keyboard=0&amp;pip=0&amp;dnt=1&amp;badge=0&amp;title=0&amp;byline=0&amp;portrait=0&amp;app_id=58479"
                         frameborder="0"
-                        allow="autoplay; fullscreen; picture-in-picture; clipboard-write"
+                        allow="autoplay; fullscreen; picture-in-picture"
                         title="VSL 150 Dinâmicas Natalinas">
                     </iframe>
-                    <div class="vimeo-menu-cover"></div>
+                    <button type="button" class="vsl-capa" id="vsl-capa" aria-label="Tocar ou pausar o vídeo"></button>
+                    <button type="button" class="vsl-som" id="vsl-som">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+                        <span class="vsl-som-titulo">Seu vídeo já começou</span>
+                        <span class="vsl-som-sub">Clique para ouvir</span>
+                    </button>
+                    <div class="vsl-estado" id="vsl-estado" hidden>
+                        <span class="vsl-estado-icone">
+                            <svg id="vsl-icone-play" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                            <svg id="vsl-icone-de-novo" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+                        </span>
+                        <span id="vsl-estado-texto">Toque para continuar</span>
+                    </div>
+                    <div class="vsl-barra" aria-hidden="true"><div class="vsl-barra-cheia" id="vsl-barra-cheia"></div></div>
                 </div>
                 <script src="https://player.vimeo.com/api/player.js"></script>
+                <script src="vsl-player.js?v=2"></script>
             </div>
 
             <a href="#oferta" class="btn btn-primary btn-cta pulse">QUERO AS 150 DINÂMICAS NATALINAS</a>
