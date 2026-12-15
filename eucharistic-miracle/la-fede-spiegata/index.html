@@ -199,12 +199,6 @@ a{text-decoration:none;color:inherit}
 .urgency-bar{font-size:.85rem;padding:10px 15px;line-height:1.4}.hero-subtitle{font-size:1rem;line-height:1.6}
  .btn-cta{max-width:100%;padding:16px 22px;font-size:.95rem}.btn{padding:16px 26px;font-size:1rem}
  .carousel{padding:0 10px}.bonus-grid{gap:10px}.bonus-card{padding:12px}.bonus-card h4{font-size:.9rem}.bonus-desc{font-size:.75rem}}
-#cookie-bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;background:#14213F;color:#fff;border-radius:14px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:620px;margin:0 auto;font-size:14px;line-height:1.5}
-#cookie-bar p{margin:0 0 10px}
-#cookie-bar a{color:#e6bb5e}
-.cb-btns{display:flex;gap:10px;justify-content:flex-end}
-.cb-btns button{border:0;border-radius:8px;padding:9px 16px;font-weight:700;cursor:pointer;font-family:inherit;font-size:14px}
-#cb-no{background:#4a5470;color:#fff}#cb-ok{background:#e6bb5e;color:#14213F}
 </style>
 </head>
 <body>
@@ -375,20 +369,6 @@ a{text-decoration:none;color:inherit}
   </div>
 </footer>
 
-<div id="cookie-bar" hidden>
-  <p>Usiamo cookie, anche di terze parti (Meta), per misurare le visite e migliorare i nostri annunci. Puoi accettarli o rifiutarli. <a href="privacy.html">Privacy</a></p>
-  <div class="cb-btns"><button type="button" id="cb-no">Rifiuta</button><button type="button" id="cb-ok">Accetta</button></div>
-</div>
-<script>
-(function(){
-  var bar=document.getElementById('cookie-bar'), v=null;
-  try { v=localStorage.getItem('cookie_ok'); } catch(e) {}
-  if (v===null) bar.hidden=false;
-  function done(ok){ try{ localStorage.setItem('cookie_ok', ok?'1':'0'); }catch(e){} bar.hidden=true; if(ok && window.__startPixel) window.__startPixel(); }
-  document.getElementById('cb-ok').onclick=function(){done(true)};
-  document.getElementById('cb-no').onclick=function(){done(false)};
-})();
-</script>
 <!-- Carrossel e perguntas frequentes -->
 <script>
 {
