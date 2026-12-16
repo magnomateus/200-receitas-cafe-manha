@@ -213,7 +213,7 @@ a{text-decoration:none;color:inherit}
 </head>
 <body>
 <!-- 1. BARRA DO TOPO -->
-<div class="urgency-bar"><span class="urgency-icon">✝️</span>OFERTA ESPECIAL - Válida até <span id="oferta-ate">31 de Dezembro</span></div>
+<div class="urgency-bar"><span class="urgency-icon">✝️</span>OFERTA ESPECIAL - Válida até <span id="oferta-ate">hoje</span></div>
 
 <!-- 2. HERO -->
 <section class="hero">
@@ -418,6 +418,12 @@ a{text-decoration:none;color:inherit}
   decorate();
   document.addEventListener('click', onCheckoutClick, true);
 })();
+</script>
+<script>
+(function(){try{var m=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+var p=new Intl.DateTimeFormat("en-US",{timeZone:"America/Sao_Paulo",day:"numeric",month:"numeric"}).formatToParts(new Date());
+var d,mo;p.forEach(function(x){if(x.type==="day")d=x.value;if(x.type==="month")mo=+x.value;});
+var el=document.getElementById("oferta-ate");if(el&&d&&mo)el.textContent=d+" de "+m[mo-1];}catch(e){}})();
 </script>
 </body>
 </html>
