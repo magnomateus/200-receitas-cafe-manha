@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<!--
+  ============================================================================
+  DOWNSELL - Tempos Litúrgicos (PT) - CHECKOUT WIAPY (R$ 17,00)
+  Rota: eucaristiaexplicada.shop/a-fe-explicada/downsell/
+  Cópia em português da página da La Fede Spiegata (IT), feita em 16/12/2026 para
+  A Fé Explicada (Wiapy, produto 6b22c6483222a9d1e68d2c9e).
+  Passo 2 (só para quem recusou o upsell de R$ 27,00 em ../upsell/).
+  Aceitar: 1 clique da Wiapy (sell.min.js), downsell 6b22c7aa50e37c9b1ce3de8c (R$ 17,00).
+  A Wiapy lê o wiapy_sell da URL/cookie para cobrar o cartão de quem acabou de comprar.
+  Recusar: https://eucaristiaexplicada.shop/a-fe-explicada/obrigado/
+  PREÇO escrito à mão = valor do downsell na Wiapy. MUDOU LÁ, MUDA AQUI.
+  ============================================================================
+-->
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preço Especial - Tempos Litúrgicos</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" href="../img/favicon-64.png">
+    <link rel="stylesheet" href="styles.css?v=3">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Roboto:wght@400;500;700&family=Poppins:wght@600&display=swap" rel="stylesheet">
+    <script src="https://wiapy.com/sell/1.0.0/sell.min.js"></script>
+    <style>
+      #wiapy_upsell { margin:16px 0 4px; text-align:center; font-family:Montserrat,sans-serif; }
+      #wiapy_upsell button, #wiapy_upsell a { font-family:Montserrat,sans-serif; }
+      #wiapy_upsell a { display:inline-block; margin-top:12px; font-size:.85rem; font-weight:700; text-transform:uppercase; letter-spacing:.03em; }
+    </style>
+</head>
+<body>
+    <main class="page">
+        <div class="container">
+            <h1 class="headline">Antes de sair: o mesmo guia por um preço menor</h1>
+            <p class="headline-sub">Sua compra já está confirmada. Se a oferta anterior não era para você, ainda dá para levar o Tempos Litúrgicos por um preço menor, ou pular e ficar só com o que você comprou.</p>
+
+            <section class="checkout">
+                <p class="checkout-eyebrow">Extra opcional · preço menor</p>
+                <div class="checkout-card">
+                    <div class="price">
+                        <p class="price-value">R$ 17,00</p>
+                        <p class="price-note">Pagamento único &middot; Acesso imediato</p>
+                    </div>
+                    <div id="wiapy_upsell"></div>
+                    <script>
+                    initWiapyUpsell({
+                        linkUrl: "https://pay.wiapy.com/checkout/6b22c7aa50e37c9b1ce3de8c",
+                        linkText: "SIM, EU QUERO AGORA",
+                        styles: {
+                            backgroundColor: "#16a34a",
+                            hoverBackgroundColor: "#12833c",
+                            fontSize: "20px",
+                            borderRadius: "10px"
+                        },
+                        refusalLinkUrl: "https://eucaristiaexplicada.shop/a-fe-explicada/obrigado/",
+                        refusalLinkText: "Não, obrigado. Dispenso esta oportunidade",
+                        refusalLinkColor: "#e05a5a"
+                    });
+                    </script>
+                </div>
+            </section>
+
+            <p class="highlight">O guia indispensável para viver e entender cada tempo litúrgico do ano com fé e profundidade!</p>
+            <p class="body-text">
+                Tenha o guia completo para entender o Advento, o Natal, a Quaresma, a Páscoa e o Tempo Comum,
+                e viver o ano litúrgico como a Igreja propõe, em casa e em família.
+            </p>
+            <section class="mockup-wrap">
+                <img src="capa-tempos-liturgicos.webp"
+                     alt="Tempos Litúrgicos — guia dos tempos do ano da Igreja: Advento, Natal, Quaresma, Páscoa e Tempo Comum."
+                     class="product-cover" width="600" height="600" loading="lazy" decoding="async" />
+            </section>
+            <footer class="footer">✝ A Fé Explicada · Todos os direitos reservados ©</footer>
+        </div>
+    </main>
+</body>
+</html>
