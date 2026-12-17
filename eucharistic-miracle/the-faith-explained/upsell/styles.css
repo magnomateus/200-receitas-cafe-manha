@@ -1,0 +1,386 @@
+/* ==========================================================================
+   Upsell 2 — Tiempos Litúrgicos (LATAM)
+   Mesmo estilo do upsell 1 (molde da referência preachfy): Montserrat forte
+   nos títulos, Roboto no corpo, texto GRANDE e negrito, fundo CREME. A copy
+   segue o padrão da página "Manuel du Prédicateur". Mobile-first.
+   ========================================================================== */
+
+:root {
+    --burgundy: #8B1D1D;
+    --gold: #C9A227;
+    --cream: #FBF7F0;
+    --ink: #2b2320;
+
+    --ink-soft: rgba(43, 35, 32, 0.75);
+    --ink-faint: rgba(43, 35, 32, 0.5);
+    --line: rgba(139, 29, 29, 0.14);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    overflow-x: hidden;
+}
+
+body {
+    font-family: 'Roboto', system-ui, -apple-system, sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.55;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+.page {
+    padding: 36px 20px 44px;
+}
+
+.container {
+    max-width: 620px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   4. Headline — grande e em negrito forte (burgundy; era branco na ref).
+   -------------------------------------------------------------------------- */
+.headline {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--burgundy);
+    font-size: 1.9rem;       /* ~30px, cresce no desktop */
+    font-weight: 800;
+    line-height: 1.18;
+    letter-spacing: -0.01em;
+    margin-bottom: 26px;
+}
+
+/* --------------------------------------------------------------------------
+   5. Checkout — o Hotmart salesFunnel monta aqui o botão + o decline.
+   -------------------------------------------------------------------------- */
+.checkout {
+    max-width: 500px;
+    margin: 0 auto 28px;
+}
+
+/* Rótulo chamativo acima do checkout */
+.checkout-eyebrow {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--burgundy);
+    margin-bottom: 12px;
+}
+
+/* Cartão que "eleva" o widget e combina com o fundo creme */
+.checkout-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--gold);
+    border-radius: 16px;
+    padding: 12px;
+    box-shadow: 0 16px 38px rgba(43, 35, 32, 0.16);
+}
+
+/* Arredonda os cantos do iframe da Hotmart (corta a quadradez do box) */
+/* --------------------------------------------------------------------------
+   MÁSCARA DO WIDGET — recorta o iframe pra mostrar só a faixa do botão.
+   Esconde o topo (nome + descrição/preço da Hotmart) e o rodapé (powered by).
+   >>> AJUSTE FINO AO VIVO: mexa em --clip-top (quanto some do topo) e
+       --clip-height (altura da janela visível). São os 2 únicos números. <<<
+   -------------------------------------------------------------------------- */
+/* Tampa a linha de consentimento (meio do widget) — mostramos ela na página.
+   Cor = creme do fundo da página (em vez do cinza do widget).
+   >>> AJUSTE AO VIVO: --cover-top (onde começa) e --cover-height (altura). <<< */
+/* Ao clicar no botão, o widget completo é revelado (tira o recorte e a tampa).
+   NÃO muda o min-height do iframe — assim a Hotmart não reseta o widget e o
+   primeiro clique já funciona (evita ter que clicar duas vezes). */
+/* Consentimento mostrado na página (em espanhol, discreto) */
+.checkout-consent {
+    margin: 12px auto 0;
+    max-width: 42ch;
+    font-size: 0.78rem;
+    line-height: 1.4;
+    color: var(--ink-faint);
+}
+
+.checkout-hint {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 0.95rem;
+    color: var(--ink-faint);
+    padding: 22px 14px;
+}
+
+/* Spinner de carregamento */
+.spinner {
+    width: 15px;
+    height: 15px;
+    border: 2px solid rgba(139, 29, 29, 0.22);
+    border-top-color: var(--burgundy);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Linha de confiança abaixo do checkout */
+.checkout-trust {
+    margin-top: 14px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--ink-faint);
+}
+
+/* --------------------------------------------------------------------------
+   6. Linha de destaque (valor) — grande e negrito, dourado (era teal na ref).
+   -------------------------------------------------------------------------- */
+.highlight {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--gold);
+    font-size: 1.5rem;       /* ~24px */
+    font-weight: 800;
+    line-height: 1.25;
+    margin-bottom: 16px;
+}
+
+/* --------------------------------------------------------------------------
+   7. Corpo — Roboto, grande o suficiente para ler sem esforço.
+   -------------------------------------------------------------------------- */
+.body-text {
+    font-family: 'Roboto', sans-serif;
+    font-size: 1.06rem;      /* ~17px */
+    font-weight: 400;
+    color: var(--ink);
+    max-width: 46ch;
+    margin: 0 auto 32px;
+}
+
+/* --------------------------------------------------------------------------
+   8. Capa do produto — imagem quadrada, cantos arredondados + sombra.
+   -------------------------------------------------------------------------- */
+.mockup-wrap {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 34px;
+}
+
+.product-cover {
+    display: block;
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 18px 40px rgba(43, 35, 32, 0.26);
+}
+
+/* --------------------------------------------------------------------------
+   9. Footer
+   -------------------------------------------------------------------------- */
+.footer {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--ink-faint);
+    border-top: 1px solid var(--line);
+    padding-top: 20px;
+}
+
+/* --------------------------------------------------------------------------
+   Desktop — texto ainda maior, no espírito da referência.
+   -------------------------------------------------------------------------- */
+@media (min-width: 640px) {
+    .page { padding-top: 44px; }
+    .headline { font-size: 2.6rem; }
+    .highlight { font-size: 1.85rem; }
+    .body-text { font-size: 1.18rem; }
+    .product-cover { max-width: 340px; }
+}
+
+/* --------------------------------------------------------------------------
+   PRECO. Dentro do cartao, logo acima do botao do widget: o widget da VIS
+   nao mostra valor nenhum, entao sem esta linha o visitante clicaria em
+   "comprar" sem saber quanto custa.
+   -------------------------------------------------------------------------- */
+.price {
+    text-align: center;
+    padding: 16px 10px 14px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 14px;
+}
+
+.price-value {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 2.4rem;
+    line-height: 1.05;
+    color: var(--burgundy);
+}
+
+.price-note {
+    margin-top: 8px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+}
+
+@media (max-width: 420px) {
+    .price-value { font-size: 2rem; }
+    .price-note { font-size: 0.72rem; letter-spacing: 0.05em; }
+}
+
+/* --------------------------------------------------------------------------
+   RECUSAR. Visivel e legivel de proposito: 16px, peso 600, cor de texto
+   comum. Fica abaixo do cartao e sem o destaque do aprovar - secundario,
+   que e o papel dele, mas nunca escondido. Alvo de toque de 44px.
+   -------------------------------------------------------------------------- */
+.decline {
+    margin-top: 10px;      /* dentro do cartao, colado ao aprovar */
+    text-align: center;
+}
+
+/* Recusar: bem menor e apagado, no tom creme da pagina de vendas
+   (--cream-dark #ebe5d9 de themassexplained/assets/styles.css), sem sombra.
+   O destaque e so do GET IT NOW (decisao do Magno, 06/12/2026). Continua
+   legivel e com alvo de toque de 40px. */
+.decline a {
+    display: block;
+    width: 72%;
+    margin: 0 auto;
+    min-height: 40px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: #ebe5d9;
+    color: #e05a5a;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    text-decoration: none;
+}
+
+.decline a:hover,
+.decline a:focus {
+    background: #e2dbcd;
+    color: #c94444;
+}
+
+/* --------------------------------------------------------------------------
+   Linha sob o titulo. Carrega o que o "Processing payment..." fingia dizer,
+   so que verdade: a compra ja esta fechada, e este item e opcional.
+   -------------------------------------------------------------------------- */
+.headline-sub {
+    font-size: 1.02rem;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    margin: -14px auto 26px;
+    max-width: 30em;
+}
+
+/* Sem order_id na URL o widget nao monta botao. O cartao explica em vez de
+   ficar vazio - foi exatamente o que pareceu defeito ao abrir a rota na mao. */
+.sem-pedido {
+    margin-top: 6px;
+    padding: 14px 12px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    background: #faf6ee;
+    border: 1px dashed var(--line);
+    border-radius: 10px;
+}
+
+/* --------------------------------------------------------------------------
+   AVISO DE COBRANCA NOVA. Nao e letra miuda: 0,95rem e cor de texto comum.
+   Quem descobre a segunda cobranca depois pede estorno.
+   -------------------------------------------------------------------------- */
+.aviso-cobranca {
+    margin: 0 0 14px;
+    padding: 0 6px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    text-align: center;
+}
+
+.aviso-cobranca strong {
+    color: var(--ink);
+    font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   CONFIRMACAO DO PAGAMENTO. Ocupa o lugar dos botoes, para o comprador nao
+   ter duas coisas para clicar ao mesmo tempo.
+   -------------------------------------------------------------------------- */
+.confirmar {
+    padding: 4px 2px 2px;
+    text-align: center;
+}
+
+.confirmar-pergunta {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--burgundy);
+    margin-bottom: 6px;
+}
+
+.confirmar-detalhe {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    margin-bottom: 14px;
+}
+
+.confirmar-detalhe strong { color: var(--ink); font-weight: 700; }
+
+.botao-confirmar,
+.botao-cancelar {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    border: none;
+    border-radius: 10px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.02rem;
+    font-weight: 800;
+    line-height: 1.25;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.botao-confirmar {
+    padding: 14px 18px;
+    background: #16a34a;
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(22, 163, 74, 0.28);
+}
+
+.botao-confirmar:hover { background: #12833c; }
+
+.botao-cancelar {
+    margin-top: 10px;
+    padding: 12px 18px;
+    background: transparent;
+    color: var(--ink-soft);
+    text-decoration: underline;
+    text-transform: none;
+    font-weight: 600;
+    box-shadow: none;
+}
+
+.botao-cancelar:hover { color: var(--ink); }
