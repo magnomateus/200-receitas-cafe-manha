@@ -394,12 +394,12 @@ a{text-decoration:none;color:inherit}
 }
 </script>
 
-<!-- Checkout: Wiapy (padrao) ou VIS. Testar a VIS sem trocar nada: ?ck=vis no link do anuncio.
-     Para a VIS virar o padrao: CHECKOUT_PADRAO = 'vis' (e git pull no Titan). Roda ANTES do decorador de UTMs. -->
+<!-- Checkout: VIS (padrao desde 17/12/2026, pedido do Magno) ou Wiapy. Voltar para a Wiapy so num link: ?ck=wiapy.
+     Para a Wiapy voltar a ser o padrao: CHECKOUT_PADRAO = 'wiapy' (e git pull no Titan). Roda ANTES do decorador de UTMs. -->
 <script>
 (function () {
   'use strict';
-  var CHECKOUT_PADRAO = 'wiapy';
+  var CHECKOUT_PADRAO = 'vis';
   var LINKS = { wiapy: 'https://pay.wiapy.com/wIUcuZAb02g', vis: 'https://visplatform.pro/checkout-fast/a-fe-explicada' };
   var qual = CHECKOUT_PADRAO;
   try { var ck = new URLSearchParams(window.location.search).get('ck'); if (ck && LINKS[ck]) qual = ck; } catch (e) {}
