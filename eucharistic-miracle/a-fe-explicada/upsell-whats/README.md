@@ -35,10 +35,10 @@ que ele desenha fica escondido (styles.css); a recusa é a da conversa.
 Cada oferta diz "extra opcional, cobrado à parte" (os chargebacks de
 "não autorizei" do Liturgical Seasons em inglês vieram do 1 clique).
 
-## Para ligar
+## Ligada (17/12/2026 08:15)
 
-Wiapy > A Fé Explicada > Upsells > página externa = este endereço (no lugar
-de `../upsell/`). Só quando o Magno decidir o teste.
+Wiapy > A Fé Explicada > Upsells > página externa = este endereço, no lugar
+de `../upsell/` (que segue no ar: para voltar, é só pôr o endereço antigo lá).
 
 ## Pixel
 
