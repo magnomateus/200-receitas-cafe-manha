@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#008069">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Pedido aprovado — A Fé Explicada</title>
+
+    <!--
+      UPSELL Tempos Liturgicos (A Fe Explicada BR) - VERSAO VIS. Mesma conversa
+      e mesmo audio de ../upsell-whats/ (Wiapy); muda so a compra: a VIS em
+      reais hoje e so Pix, e o 1 clique da VIS so cobra cartao. Entao os botoes
+      abrem o checkout da VIS do upsell e do downsell.
+        - Upsell:   VIS produto 145, /checkout-fast/tempos-liturgicos-fe-upsell (R$ 27,00)
+        - Downsell: VIS produto 146, /checkout-fast/tempos-liturgicos-fe-downsell (R$ 17,00)
+        - Recusa final: ../obrigado-vis/
+      Ligado em: VIS > produto 144 (A Fe Explicada) > URL de obrigado = esta URL.
+      PRECOS escritos a mao = valores na VIS. MUDOU LA, MUDA AQUI.
+    -->
+
+    <link rel="icon" href="../img/favicon-64.png">
+    <link rel="stylesheet" href="styles.css?v=1">
+
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1588444539977858');
+    fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1588444539977858&amp;ev=PageView&amp;noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
+</head>
+<body>
+<div class="app">
+
+    <header class="topo">
+        <span class="voltar" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M12 4l1.4 1.4L7.8 11H20v2H7.8l5.6 5.6L12 20l-8-8z"/></svg>
+        </span>
+        <img class="foto" src="../img/capa-640.webp" alt="" width="40" height="40">
+        <div class="quem">
+            <strong>A Fé Explicada</strong>
+            <span class="status" id="status">online</span>
+        </div>
+        <span class="icones" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11z"/></svg>
+            <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+            <svg viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="5" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="19" r="2" fill="currentColor"/></svg>
+        </span>
+    </header>
+
+    <main class="conversa" id="conversa">
+        <div class="data"><span>HOJE</span></div>
+
+        <div class="aviso-cripto">🔒 As mensagens enviadas aqui são sobre o seu pedido d'A Fé Explicada.</div>
+
+        <div class="msg entra rabo" data-passo="1" hidden>
+            <p>✅ <strong>Pagamento aprovado!</strong><br>
+            O acesso à sua <strong>A Fé Explicada</strong> já foi enviado para o seu e-mail.</p>
+            <span class="hora"></span>
+        </div>
+
+        <div class="msg entra" data-passo="2" hidden>
+            <p>Espera, não fecha ainda… 🙏<br>Gravei um áudio rapidinho pra você 👇</p>
+            <span class="hora"></span>
+        </div>
+
+        <div class="msg entra audio" data-passo="3" id="bolha-audio" hidden>
+            <div class="audio-linha">
+                <button class="play" id="play" type="button" aria-label="Ouvir o áudio">
+                    <svg class="i-play" viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
+                    <svg class="i-pause" viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+                </button>
+                <div class="trilha">
+                    <div class="ondas" id="ondas" aria-hidden="true"></div>
+                    <input class="barra" id="barra" type="range" min="0" max="1000" value="0" aria-label="Posição do áudio">
+                    <div class="tempos"><span id="tempo">0:00</span><span class="hora"></span></div>
+                </div>
+                <div class="foto-audio">
+                    <img src="../img/capa-640.webp" alt="" width="52" height="52">
+                    <span class="mic" id="mic" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11z"/></svg>
+                    </span>
+                </div>
+            </div>
+            <div class="toque" id="toque" hidden>▶ Toque no play para ouvir</div>
+        </div>
+
+        <!-- Oferta: so aparece no ponto certo do audio -->
+        <div class="msg entra oferta" data-passo="4" id="oferta" hidden>
+            <img class="oferta-capa" src="../upsell/capa-tempos-liturgicos.webp" alt="Tempos Litúrgicos — guia dos tempos do ano da Igreja" width="600" height="600">
+            <p class="oferta-titulo">Tempos Litúrgicos</p>
+            <ul class="oferta-lista">
+                <li>📖 Advento, Natal, Quaresma, Páscoa e Tempo Comum explicados</li>
+                <li>⛪ O sentido de cada tempo do ano da Igreja</li>
+                <li>🏠 Como viver cada tempo em casa e em família</li>
+                <li>📩 Chega no mesmo e-mail do seu pedido</li>
+            </ul>
+            <p class="oferta-preco"><strong>R$ 27,00</strong> <small>pagamento único</small></p>
+            <p class="oferta-aviso">É um extra opcional, cobrado à parte do que você já comprou. Só entra se você concluir o pagamento.</p>
+            <div id="vis_upsell" class="vis-botao"></div>
+            <p class="oferta-letra">Garantia de 7 dias</p>
+            <span class="hora"></span>
+        </div>
+
+        <div class="recusa" id="recusa" hidden>
+            <button type="button" id="nao">Não, obrigado.</button>
+        </div>
+
+        <div class="msg sai" id="resposta" hidden>
+            <p>Não, obrigado.</p>
+            <span class="hora"></span><span class="vistos" aria-hidden="true">✓✓</span>
+        </div>
+
+        <!-- Downsell -->
+        <div class="msg entra rabo" id="down-texto" hidden>
+            <p>Entendi! 😊 Antes de você ir…<br>
+            Se R$ 27 ficou pesado agora, consigo liberar o <strong>mesmo guia Tempos Litúrgicos</strong> por <strong>R$ 17,00</strong> aqui nesta conversa.</p>
+            <span class="hora"></span>
+        </div>
+        <div class="msg entra oferta oferta-down" id="down-oferta" hidden>
+            <p class="oferta-titulo">Tempos Litúrgicos</p>
+            <p class="oferta-preco"><strong>R$ 17,00</strong> <small>pagamento único</small></p>
+            <p class="oferta-aviso">Também é cobrado à parte e só entra se você concluir o pagamento.</p>
+            <div id="vis_downsell" class="vis-botao"></div>
+            <p class="oferta-letra">Garantia de 7 dias</p>
+            <span class="hora"></span>
+        </div>
+        <div class="recusa" id="recusa-final" hidden>
+            <a href="../obrigado-vis/" id="ir-acesso">Não, obrigado. Continuar</a>
+        </div>
+
+        <div class="digitando" id="digitando" hidden>
+            <span></span><span></span><span></span>
+        </div>
+    </main>
+
+    <footer class="rodape" aria-hidden="true">
+        <div class="campo">😊 <span>Mensagem</span></div>
+        <div class="mic-grande">
+            <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11z"/></svg>
+        </div>
+    </footer>
+</div>
+
+<audio id="audio" preload="auto" src="../upsell-whats/audio/upsell.mp3?v=1"></audio>
+
+<script src="script.js?v=1"></script>
+</body>
+</html>

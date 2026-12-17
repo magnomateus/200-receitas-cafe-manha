@@ -394,6 +394,23 @@ a{text-decoration:none;color:inherit}
 }
 </script>
 
+<!-- Checkout: Wiapy (padrao) ou VIS. Testar a VIS sem trocar nada: ?ck=vis no link do anuncio.
+     Para a VIS virar o padrao: CHECKOUT_PADRAO = 'vis' (e git pull no Titan). Roda ANTES do decorador de UTMs. -->
+<script>
+(function () {
+  'use strict';
+  var CHECKOUT_PADRAO = 'wiapy';
+  var LINKS = { wiapy: 'https://pay.wiapy.com/wIUcuZAb02g', vis: 'https://visplatform.pro/checkout-fast/a-fe-explicada' };
+  var qual = CHECKOUT_PADRAO;
+  try { var ck = new URLSearchParams(window.location.search).get('ck'); if (ck && LINKS[ck]) qual = ck; } catch (e) {}
+  if (qual === 'wiapy') return;
+  var links = document.querySelectorAll('a.cta-checkout');
+  for (var i = 0; i < links.length; i++) {
+    if ((links[i].getAttribute('href') || '').indexOf(LINKS.wiapy) === 0) links[i].setAttribute('href', LINKS[qual]);
+  }
+})();
+</script>
+
 <!-- Decorador de checkout: repassa UTMs/xcod/fbclid/src e monta o sck em todo link .cta-checkout -->
 <script>
 (function () {
